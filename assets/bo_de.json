@@ -1,0 +1,1319 @@
+{
+  "version": 1,
+  "title": "de_bai",
+  "questions": [
+    {
+      "id": 1,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Trong bốn yêu cầu bảo mật dữ liệu, thuộc tính nào trả lời cho câu hỏi \"Ai được phép xem dữ liệu này?\"",
+      "options": {
+        "A": "Non-repudiation (Tính chống chối bỏ)",
+        "B": "Availability (Tính sẵn sàng)",
+        "C": "Integrity (Tính toàn vẹn)",
+        "D": "Confidentiality (Tính bảo mật)"
+      },
+      "answer": "D",
+      "explanation": "Mô hình C-I-A định nghĩa: Confidentiality (Tính bảo mật) đảm bảo dữ liệu chỉ được truy cập bởi những người/hệ thống có quyền (\"Ai được phép xem dữ liệu này?\"). Integrity là tính toàn vẹn (không bị sửa đổi), Availability là tính sẵn sàng, còn Non-repudiation là tính chống chối bỏ."
+    },
+    {
+      "id": 2,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Thuộc tính \"Availability\" của dữ liệu đề cập đến điều gì?",
+      "options": {
+        "A": "Chứng minh được ai đã thực hiện hành động",
+        "B": "Dữ liệu không bị sửa đổi trái phép",
+        "C": "Khi cần, hệ thống và dữ liệu có sử dụng được không",
+        "D": "Chỉ người có quyền mới xem được dữ liệu"
+      },
+      "answer": "C",
+      "explanation": "Tính sẵn sàng (Availability) đảm bảo tài nguyên hệ thống và dữ liệu luôn trong trạng thái sẵn sàng phục vụ người dùng hợp lệ bất cứ khi nào họ có nhu cầu sử dụng."
+    },
+    {
+      "id": 3,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Kỹ thuật tấn công nào sử dụng thiết bị mạng và chương trình như Wireshark, Tcpdump để bắt các gói tin đi qua?",
+      "options": {
+        "A": "Identity Spoofing",
+        "B": "Eavesdropping",
+        "C": "Password Pilfering",
+        "D": "Cryptanalysis"
+      },
+      "answer": "B",
+      "explanation": "Eavesdropping (nghe trộm/chặn bắt gói tin) là kỹ thuật sử dụng phần mềm/thiết bị phân tích mạng (sniffers) như Wireshark hay Tcpdump để bắt và đọc dữ liệu truyền trên đường truyền."
+    },
+    {
+      "id": 4,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Cách tốt nhất để chống lại việc nghe trộm (Eavesdropping) trên mạng công cộng là gì?",
+      "options": {
+        "A": "Mã hoá dữ liệu trước khi truyền trên mạng",
+        "B": "Sử dụng switch thay vì hub",
+        "C": "Đóng tất cả cổng mạng",
+        "D": "Thay đổi địa chỉ IP thường xuyên"
+      },
+      "answer": "A",
+      "explanation": "Nghe trộm hoạt động bằng cách đọc nội dung các gói tin truyền qua mạng công cộng. Mã hóa dữ liệu (Encryption) biến dữ liệu dạng rõ (plaintext) thành dạng mã (ciphertext), khiến kẻ nghe trộm dù bắt được gói tin cũng không hiểu được nội dung."
+    },
+    {
+      "id": 5,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Cryptanalysis (phá mã) là gì?",
+      "options": {
+        "A": "Kỹ thuật mã hoá dữ liệu truyền trên mạng",
+        "B": "Kỹ thuật chứng thực người dùng bằng mật khẩu",
+        "C": "Kỹ thuật giả mạo địa chỉ IP nguồn",
+        "D": "Nghệ thuật tìm thông tin hữu ích từ dữ liệu đã mã hoá mà không cần biết khoá"
+      },
+      "answer": "D",
+      "explanation": "Cryptanalysis (thám mã/phá mã) là quá trình phân tích các hệ thống mật mã nhằm tìm ra điểm yếu, khôi phục lại văn bản gốc hoặc khóa mật mã mà không cần được cấp khóa hợp lệ."
+    },
+    {
+      "id": 6,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Trong các phương pháp Password Pilfering, phương pháp nào sử dụng kỹ năng xã hội (ví dụ mạo danh, phishing) để lấy thông tin mật?",
+      "options": {
+        "A": "Password sniffing",
+        "B": "Dictionary attack",
+        "C": "Guessing",
+        "D": "Social engineering"
+      },
+      "answer": "D",
+      "explanation": "Social engineering (kỹ nghệ xã hội) tập trung vào việc thao túng tâm lý và hành vi con người (giả mạo, lừa đảo phishing) để thuyết phục nạn nhân tự cung cấp thông tin nhạy cảm như mật khẩu hay tài khoản."
+    },
+    {
+      "id": 7,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Trên hệ điều hành UNIX/LINUX phiên bản mới, mật khẩu đã mã hoá của người dùng thường được lưu ở đâu?",
+      "options": {
+        "A": "Registry SAM",
+        "B": "/etc/shadow",
+        "C": "/etc/passwd",
+        "D": "/var/log/auth"
+      },
+      "answer": "B",
+      "explanation": "Trên các hệ điều hành UNIX/Linux hiện đại, thông tin tài khoản công khai lưu ở /etc/passwd, nhưng chuỗi mật khẩu đã được băm (hash) được chuyển sang tệp /etc/shadow chỉ có quyền root mới đọc được nhằm nâng cao tính bảo mật."
+    },
+    {
+      "id": 8,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Công cụ Cain & Abel được dùng để làm gì theo nội dung bài giảng?",
+      "options": {
+        "A": "Phát hiện xâm nhập mạng",
+        "B": "Khôi phục mật khẩu và thực hiện password sniffing",
+        "C": "Mã hoá lưu lượng truyền trên mạng",
+        "D": "Quét cổng mạng đang mở"
+      },
+      "answer": "B",
+      "explanation": "Cain & Abel là một công cụ khôi phục mật khẩu huyền thoại trên Windows, hỗ trợ nghe trộm mật khẩu trên mạng (sniffing), băm mật khẩu, tấn công từ điển và vét cạn (brute-force)."
+    },
+    {
+      "id": 9,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Kiểu tấn công nào mà kẻ tấn công chặn và sửa đổi dữ liệu truyền giữa hai người dùng mà không để họ biết?",
+      "options": {
+        "A": "Man-in-the-middle attack",
+        "B": "TCP hijacking",
+        "C": "Message replay attack",
+        "D": "ARP spoofing"
+      },
+      "answer": "A",
+      "explanation": "Tấn công Man-in-the-middle (MITM - Người đứng giữa) xảy ra khi kẻ tấn công bí mật xen vào giữa hai bên đang truyền thông, chặn bắt và có thể chỉnh sửa dữ liệu mà hai bên không hề hay biết."
+    },
+    {
+      "id": 10,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Biện pháp chính để ngăn chặn các cuộc tấn công Man-in-the-middle là gì?",
+      "options": {
+        "A": "Mã hoá và chứng thực các gói IP",
+        "B": "Thay đổi mật khẩu định kỳ",
+        "C": "Đóng các cổng TCP không cần thiết",
+        "D": "Sử dụng switch thay vì hub"
+      },
+      "answer": "A",
+      "explanation": "Mã hóa ngăn kẻ đứng giữa đọc/sửa dữ liệu, còn chứng thực (sử dụng IPsec, SSL/TLS, Ký số) giúp xác minh danh tính hai đầu cuối, đảm bảo không có kẻ thứ ba mạo danh chen vào giữa."
+    },
+    {
+      "id": 11,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Trong một cuộc tấn công SYN flooding, điều gì xảy ra với máy tính mục tiêu?",
+      "options": {
+        "A": "Máy tính mục tiêu tự động trở thành proxy cho kẻ tấn công",
+        "B": "Địa chỉ MAC của máy bị thay đổi",
+        "C": "Máy tính mục tiêu bị mã hoá toàn bộ dữ liệu",
+        "D": "Bộ đệm TCP bị lấp đầy khiến máy không thể thiết lập liên lạc, trở thành \"máy tính câm\""
+      },
+      "answer": "D",
+      "explanation": "Trong tấn công SYN Flooding, kẻ tấn công gửi dồn dập các gói SYN giả mạo IP nguồn. Máy nạn nhân cấp phát bộ đệm (backlog queue) và chờ gói ACK hoàn tất bắt tay 3 bước, khiến bộ đệm bị lấp đầy và từ chối các kết nối hợp lệ mới."
+    },
+    {
+      "id": 12,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "ARP spoofing (ARP poisoning) hoạt động dựa trên nguyên lý nào?",
+      "options": {
+        "A": "Giả mạo cổng TCP đang mở",
+        "B": "Thay đổi địa chỉ MAC đích hợp pháp của một địa chỉ IP thành địa chỉ MAC khác do kẻ tấn công chọn",
+        "C": "Gửi hàng loạt gói SYN đến máy nạn nhân",
+        "D": "Mã hoá gói tin IP bằng khoá giả"
+      },
+      "answer": "B",
+      "explanation": "ARP Spoofing gửi các thông điệp ARP phản hồi giả mạo vào mạng LAN nhằm liên kết địa chỉ IP của máy nạn nhân/gateway với địa chỉ MAC của kẻ tấn công, điều hướng lưu lượng mạng đi qua máy kẻ tấn công."
+    },
+    {
+      "id": 13,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Theo mô hình bảo mật cơ bản gồm 4 thành phần, thành phần nào có nhiệm vụ quét thư mục hệ thống, registry để nhận diện và xoá mã độc hại?",
+      "options": {
+        "A": "Intrusion Detection System (IDS)",
+        "B": "Cryptosystem",
+        "C": "Firewall",
+        "D": "Anti-Malicious System software (AMS)"
+      },
+      "answer": "D",
+      "explanation": "AMS (Phần mềm phòng chống mã độc/Antivirus) có nhiệm vụ định kỳ hoặc thời gian thực quét hệ thống tệp, thư mục, registry để tìm kiếm, cách ly và xóa các mã độc hại."
+    },
+    {
+      "id": 14,
+      "chapter": "Bài 1 — Tổng quan về an ninh mạng",
+      "text": "Theo phân loại lý lịch kẻ tấn công trong bài giảng, nhóm nào chỉ biết sử dụng công cụ hack có sẵn (do hacker mũ đen phát triển) mà không hiểu cách thức hoạt động?",
+      "options": {
+        "A": "Black-hat hackers",
+        "B": "Cyber terrorists",
+        "C": "Script kiddies",
+        "D": "Cyber spies"
+      },
+      "answer": "C",
+      "explanation": "Script kiddies là thuật ngữ chỉ những kẻ tấn công thiếu kiến thức chuyên sâu về lập trình và mạng, chỉ biết chạy các công cụ/kịch bản (scripts) khai thác có sẵn do người khác viết."
+    },
+    {
+      "id": 15,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Trojan trên máy tính đầu tiên được tạo ra có tên gì và ra đời năm nào?",
+      "options": {
+        "A": "NetBus, 1999",
+        "B": "ILOVEYOU, 2000",
+        "C": "SubSeven, 2000",
+        "D": "Back Orifice, 1998"
+      },
+      "answer": "D",
+      "explanation": "Back Orifice (phát hành năm 1998 bởi nhóm Cult of the Dead Cow) được coi là một trong những Trojan quản trị từ xa (RAT) đầu tiên nổi tiếng trên hệ điều hành Windows."
+    },
+    {
+      "id": 16,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Đặc điểm hay gặp nhất của Trojan là gì?",
+      "options": {
+        "A": "Luôn phá huỷ hoàn toàn đĩa cứng",
+        "B": "Chỉ hoạt động khi không có kết nối Internet",
+        "C": "Thiết lập quyền điều khiển từ xa cho hacker trên máy bị nhiễm",
+        "D": "Tự nhân bản để lây lan sang máy khác"
+      },
+      "answer": "C",
+      "explanation": "Trojan ẩn mình dưới dạng một phần mềm hợp lệ hoặc hữu ích, nhưng khi khởi chạy sẽ âm thầm mở cổng hậu (backdoor) để cấp quyền truy cập và điều khiển từ xa cho kẻ tấn công."
+    },
+    {
+      "id": 17,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Điểm khác biệt cơ bản giữa Trojan và Virus/Worm là gì?",
+      "options": {
+        "A": "Trojan tự nhân bản như virus còn worm thì không",
+        "B": "Trojan không tự nhân bản mà chỉ chạy ngầm khi người dùng chạy chương trình đính kèm",
+        "C": "Trojan luôn cần mạng để lây lan còn virus thì không",
+        "D": "Trojan chỉ tồn tại trên hệ điều hành Linux"
+      },
+      "answer": "B",
+      "explanation": "Khác biệt cốt lõi: Virus và Worm có khả năng tự nhân bản (replication) để lây lan; Trojan không tự nhân bản mà dựa vào sự lừa gạt để người dùng tự kích hoạt tệp chứa Trojan."
+    },
+    {
+      "id": 18,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Loại Trojan nào biến máy tính bị nhiễm thành một server để máy client của hacker truy cập và nắm quyền điều khiển?",
+      "options": {
+        "A": "FTP Trojan",
+        "B": "Keylogger",
+        "C": "Trojan phá hoại",
+        "D": "RAT (Remote Access Trojan)"
+      },
+      "answer": "D",
+      "explanation": "RAT (Trojan truy cập từ xa) lén lút biến máy nạn nhân thành máy chủ (Server) chờ kết nối, cho phép máy Client của hacker truy cập, điều khiển màn hình, lấy tệp, ghi âm, quay lén."
+    },
+    {
+      "id": 19,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Một Keylogger thường gồm ba phần chính nào?",
+      "options": {
+        "A": "Encoder, decoder, transmitter",
+        "B": "Server, client, database",
+        "C": "Firewall, antivirus, IDS",
+        "D": "Chương trình điều khiển, tập tin hook/monitor, tập tin nhật ký (log)"
+      },
+      "answer": "D",
+      "explanation": "Kiến trúc căn bản của một phần mềm Keylogger gồm: thành phần cấu hình/điều khiển, thành phần móc (hook) vào hệ điều hành để bắt sự kiện bàn phím, và tệp nhật ký (log file) lưu trữ các phím đã gõ."
+    },
+    {
+      "id": 20,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "FTP Trojan mở cổng nào trên máy bị nhiễm để cho phép truy cập tải dữ liệu?",
+      "options": {
+        "A": "Cổng 21",
+        "B": "Cổng 23",
+        "C": "Cổng 25",
+        "D": "Cổng 80"
+      },
+      "answer": "A",
+      "explanation": "FTP (File Transfer Protocol) sử dụng cổng chuẩn là 21. FTP Trojan biến máy bị nhiễm thành một FTP Server mở cổng 21 để kẻ tấn công dễ dàng duyệt, tải lên hoặc lấy cắp tệp tin."
+    },
+    {
+      "id": 21,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Virus máy tính khác Worm chủ yếu ở điểm nào?",
+      "options": {
+        "A": "Virus là chương trình đứng một mình, Worm phải gắn vào file khác",
+        "B": "Virus không thể phá hoại dữ liệu, Worm thì có thể",
+        "C": "Virus chỉ lây qua email, Worm chỉ lây qua USB",
+        "D": "Virus phải gắn vào một file/chương trình khác (vật chủ) để lây lan, Worm là chương trình đứng một mình (stand-alone)"
+      },
+      "answer": "D",
+      "explanation": "Virus cần một tệp ký chủ (Host file - như .exe, .doc) để chèn mã độc vào và lây lan khi tệp đó được chạy. Worm (Sâu máy tính) là một chương trình độc lập, tự chạy và tự lan truyền qua mạng mà không cần vật chủ."
+    },
+    {
+      "id": 22,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Loại virus nào lây nhiễm trên cung boot của đĩa (boot sector)?",
+      "options": {
+        "A": "Script Virus",
+        "B": "System Sector / Boot Virus",
+        "C": "Macro Virus",
+        "D": "Registry Virus"
+      },
+      "answer": "B",
+      "explanation": "Boot Sector Virus ghi đè hoặc chèn mã độc vào Master Boot Record (MBR) hoặc Boot Record của ổ đĩa, giúp mã độc được nạp vào bộ nhớ trước khi hệ điều hành khởi động."
+    },
+    {
+      "id": 23,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Polymorphic Virus có đặc điểm gì?",
+      "options": {
+        "A": "Duy trì kích thước file không đổi khi lây nhiễm",
+        "B": "Có thể thay đổi đặc điểm (tạo bộ giả i mã khác nhau) với mỗi lần lây nhiễm để tránh bị nhận diện",
+        "C": "Chỉ lây trên file Word và Excel",
+        "D": "Luôn giữ nguyên mã lệnh gốc không thay đổi"
+      },
+      "answer": "B",
+      "explanation": "Polymorphic Virus (Virus đa hình) mã hóa thân mã độc chính và tự đổi thuật toán/bộ giải mã (decryptor routine) ở mỗi lần lây nhiễm nhằm qua mặt các phần mềm diệt virus dựa trên chữ ký cố định."
+    },
+    {
+      "id": 24,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Kỹ thuật \"biến hình\" (Metamorphic) của virus khác với kỹ thuật \"đa hình\" (Polymorphic) ở điểm nào?",
+      "options": {
+        "A": "Biến hình chỉ áp dụng cho macro virus",
+        "B": "Đa hình phức tạp hơn biến hình",
+        "C": "Biến hình không thể lây qua mạng",
+        "D": "Biến hình sinh ra cả đoạn mã mới hoàn toàn, còn đa hình chỉ tạo bộ giải mã khác biệt mỗi lần lây"
+      },
+      "answer": "D",
+      "explanation": "Đa hình (Polymorphic) chỉ thay đổi bộ giải mã bên ngoài còn giữ nguyên thân mã độc. Biến hình (Metamorphic) sử dụng các kỹ thuật như đổi tên thanh ghi, chèn lệnh rác, thay đổi thứ tự lệnh để viết lại toàn bộ cấu trúc thân mã độc mỗi lần lây nhiễm."
+    },
+    {
+      "id": 25,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Phương pháp quét virus nào sử dụng giải thuật HMAC để tính giá trị kiểm tra tính toàn vẹn (ICV) của tập tin thực thi?",
+      "options": {
+        "A": "Behavior scanning",
+        "B": "Heuristic scanning",
+        "C": "Basic scanning",
+        "D": "ICV scanning"
+      },
+      "answer": "D",
+      "explanation": "ICV (Integrity Check Value) scanning sử dụng hàm băm/HMAC để tính toán mã kiểm tra tính toàn vẹn của tệp thực thi ban đầu. Nếu mã băm hiện tại khác mã băm gốc, chứng tỏ tệp đã bị virus chèn mã sửa đổi."
+    },
+    {
+      "id": 26,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Heuristic scanning trong phòng chống virus hoạt động theo nguyên lý nào?",
+      "options": {
+        "A": "Kiểm tra kích thước file có thay đổi hay không",
+        "B": "So khớp chữ ký virus đã biết với file",
+        "C": "Mã hoá toàn bộ file hệ thống",
+        "D": "Quét các đoạn mã đáng ngờ trong tập tin thực thi dựa trên công nghệ heuristics (hành vi)"
+      },
+      "answer": "D",
+      "explanation": "Heuristic scanning (quét cảm nhận/hành vi) phân tích mã nguồn hoặc mô phỏng lệnh trong môi trường ảo để phát hiện các chuỗi lệnh có biểu hiện bất thường/đáng ngờ mà không phụ thuộc hoàn toàn vào mẫu chữ ký đã biết."
+    },
+    {
+      "id": 27,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Virus ILOVEYOU (2000) lây lan chủ yếu bằng cách nào?",
+      "options": {
+        "A": "Chèn mã độc vào bản cập nhật phần mềm hợp lệ",
+        "B": "Khai thác lỗ hổng buffer overflow trên IIS",
+        "C": "Gửi email có tệp đính kèm \"LOVE -LETTER-FOR-YOU.txt.vbs\" tới toàn bộ Windows Address Book qua Outlook",
+        "D": "Lây qua USB và mạng LAN nội bộ"
+      },
+      "answer": "C",
+      "explanation": "Virus ILOVEYOU (năm 2000) viết bằng VBScript, tự gửi hàng loạt email với tệp đính kèm giả danh tệp văn bản .txt để lừa người dùng nhấp vào, sau đó tự quét danh bạ Outlook để tiếp tục phát tán."
+    },
+    {
+      "id": 28,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Theo xu hướ ng mã độc hiện đại 2025 –2026, mô hình Ransomware -as-a- Service (RaaS) hoạt động như thế nào?",
+      "options": {
+        "A": "Nhà phát triển tạo mã độc, affiliate (đối tác) thực hiện tấn công và ăn chia tiền chuộc, giống mô hình SaaS hợp pháp",
+        "B": "Ransomware chỉ lây qua đĩa mềm như virus cổ điển",
+        "C": "Chỉ cá nhân hacker đơn lẻ tự viết và phát tán ransomware",
+        "D": "RaaS chỉ nhằm mục đích thử nghiệm, không gây thiệt hại thực tế"
+      },
+      "answer": "A",
+      "explanation": "RaaS (Ransomware-as-a-Service) kinh doanh theo mô hình dịch vụ: nhóm tội phạm chuyên nghiệp viết phần mềm ransomware, sau đó cho các bên môi giới/đối tác (affiliates) thuê để đi tấn công, doanh thu tiền chuộc sẽ được chia tỷ lệ."
+    },
+    {
+      "id": 29,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Kỹ thuật \"Living-off-the-Land\" (LOTL) trong mã độc hiện đại nghĩa là gì?",
+      "options": {
+        "A": "Cài virus trực tiếp vào phần cứng máy chủ",
+        "B": "Lây lan qua sóng WiFi không mã hoá",
+        "C": "Lợi dụng các công cụ quản trị hợp lệ có sẵn trên hệ điều hành (PowerShell, WMI) để hành động mà không cần cài phần mềm độc hại mới",
+        "D": "Chỉ tấn công các thiết bị IoT không có mật khẩu"
+      },
+      "answer": "C",
+      "explanation": "Kỹ thuật Living-off-the-Land (LotL) sử dụng chính các công cụ hệ thống có sẵn (\"LOLBins\" như PowerShell, WMI, Cmd, Certutil) để thực hiện hành vi bất hợp pháp nhằm qua mặt các giải pháp diệt virus thông thường."
+    },
+    {
+      "id": 30,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Vì sao Infostealer hiện đại được xem là nguy hiểm hơn Trojan lấy cắp password cổ điển (như Barri, Kuang)?",
+      "options": {
+        "A": "Infostealer trích xuất trực tiếp dữ liệu đã lưu sẵn (mật khẩu, cookie, ví tiền số) nhanh và toàn diện hơn keylogger chỉ ghi phím gõ",
+        "B": "Infostealer không cần kết nối Internet để hoạt động",
+        "C": "Infostealer chỉ nhắm vào máy chủ doanh nghiệp lớn",
+        "D": "Infostealer chỉ hoạt động trên thiết bị di động"
+      },
+      "answer": "A",
+      "explanation": "Infostealer hiện đại tự động tìm kiếm và móc dữ liệu đã lưu trong bộ nhớ trình duyệt, tệp cấu hình, cookie phiên làm việc, và các ví tiền điện tử chỉ trong vài giây, nguy hiểm và hiệu quả hơn nhiều so với việc chờ nạn nhân gõ phím như Keylogger."
+    },
+    {
+      "id": 31,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Sự cố Stuxnet (2010) minh họa kỹ thuật nào đã học trong bài giảng gốc về virus?",
+      "options": {
+        "A": "Kỹ thuật nguỵ trang/tunneling bằng rootkit ký số giả mạo để ẩn mình khỏi phần mềm diệt virus",
+        "B": "Kỹ thuật chèn bom logic chờ điều kiện kích hoạt",
+        "C": "Kỹ thuật lây nhiễm qua email hàng loạt",
+        "D": "Kỹ thuật giả mạo điểm truy cập không dây"
+      },
+      "answer": "A",
+      "explanation": "Mã độc Stuxnet đã sử dụng các chứng chỉ số ăn cắp được từ hai công ty Realtek và JMicron để ký số cho các driver rootkit của mình, giúp qua mặt hệ thống kiểm tra chữ ký số của Windows."
+    },
+    {
+      "id": 32,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "WannaCry (2017) là ví dụ điển hình cho loại mã độc nào?",
+      "options": {
+        "A": "Trojan ăn cắp password thuần túy",
+        "B": "Logic bomb kích hoạt theo điều kiện thời gian",
+        "C": "Ransomware Worm — ransomware tự lan truyền như worm nhờ khai thác lỗ hổng EternalBlue trên SMB",
+        "D": "Spyware dạng Browser Hijacking"
+      },
+      "answer": "C",
+      "explanation": "WannaCry là sự kết hợp giữa Ransomware (mã độc tống tiền) và Worm (sâu máy tính), tự động quét và lây lan qua mạng LAN/Internet nhờ khai thác lỗ hổng EternalBlue (MS17-010) trong giao thức SMBv1."
+    },
+    {
+      "id": 33,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Vì sao kỹ thuật qu ét theo chữ ký (signature -based) ngày càng kém hiệu quả trước mã độc hiện đại?",
+      "options": {
+        "A": "Vì chữ ký chiếm quá nhiều dung lượng lưu trữ",
+        "B": "Vì AI có thể tự động sinh hàng nghìn biến thể mã độc với chữ ký khác nhau để né tránh phát hiện",
+        "C": "Vì chữ ký chỉ áp dụng được cho Trojan, không áp dụng cho virus",
+        "D": "Vì các hãng antivirus đã ngừng cập nhật chữ ký mới"
+      },
+      "answer": "B",
+      "explanation": "Công nghệ AI/tự động hóa giúp kẻ tấn công liên tục biên dịch và tạo ra hàng ngàn biến thể mã độc mới (polymorphic/metamorphic) có mã băm (MD5/SHA256) hoàn toàn khác nhau trong thời gian ngắn, làm các cơ sở dữ liệu chữ ký tĩnh bị lạc hậu."
+    },
+    {
+      "id": 34,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Sâu \"ChainDrop\" (biến thể Shai-Hulud, 2026) lây lan bằng cách nào theo bài giảng?",
+      "options": {
+        "A": "Tự động thực thi qua hook \"preinstall\" của npm, lây nhiễm hàng trăm gói phần mềm nguồn mở",
+        "B": "Khai thác lỗ hổng WEP trên mạng không dây",
+        "C": "Lợi dụng macro trong file Word đính kèm email",
+        "D": "Gửi email giả mạo thông báo giao hàng"
+      },
+      "answer": "A",
+      "explanation": "Sâu ChainDrop thuộc lớp tấn công chuỗi cung ứng mã nguồn mở, chèn mã độc vào các kịch bản cài đặt (preinstall script) trong hệ sinh thái gói npm để tự động kích hoạt khi lập trình viên tải gói về."
+    },
+    {
+      "id": 35,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Backdoor khác với Virus ở điểm cốt lõi nào?",
+      "options": {
+        "A": "Backdoor luôn phá huỷ đĩa cứng ngay khi kích hoạt",
+        "B": "Backdoor là đoạn chương trình bí mật mở sẵn lối vào (cổng hậu) cho kẻ tấn công, không tự nhân bản như virus",
+        "C": "Backdoor không thể được gắn kèm vào chương trình khác",
+        "D": "Backdoor chỉ tồn tại trên thiết bị di động"
+      },
+      "answer": "B",
+      "explanation": "Backdoor (Cổng hậu) tạo ra một cơ chế truy cập ngầm bypass các phương thức xác thực chuẩn. Backdoor không mang tính chất tự nhân bản hay lây lan sang tệp khác như Virus."
+    },
+    {
+      "id": 36,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Sự cố SolarWinds (2020) là ví dụ điển hình của hình thức tấn công nào?",
+      "options": {
+        "A": "Tấn công giả mạo điểm truy cập WiFi (Evil Twin)",
+        "B": "Tấn công vét cạn mật khẩu (brute-force)",
+        "C": "Tấn công chuỗi cung ứng — backdoor \"Sunburst\" được cấy vào bản cập nhật phần mềm hợp lệ Orion",
+        "D": "Tấn công từ chối dịch vụ DDoS truyền thống"
+      },
+      "answer": "C",
+      "explanation": "Vụ SolarWinds 2020 là vụ tấn công chuỗi cung ứng điển hình: Hacker xâm nhập vào quy trình tạo phần mềm của SolarWinds và cấy mã độc backdoor \"Sunburst\" vào các bản cập nhật hợp pháp của phần mềm quản lý mạng Orion."
+    },
+    {
+      "id": 37,
+      "chapter": "Bài 2 — Mã độc (Trojan, Backdoor, Virus, Worm)",
+      "text": "Vì sao từ năm 2022, kẻ tấn công chuyển từ Macro Virus sang dùng file ISO/ZIP, LNK, HTA để lây mã độc qua tài liệu?",
+      "options": {
+        "A": "Vì định dạng Word/Excel đã bị ngừng hỗ trợ",
+        "B": "Vì Microsoft mặc định chặn macro tải từ Internet, buộc kẻ tấn công đổi phương thức lây nhiễm",
+        "C": "Vì Macro Virus không còn hoạt động được trên máy Mac",
+        "D": "Vì các phương thức mới không cần người dùng mở file gì cả"
+      },
+      "answer": "B",
+      "explanation": "Khi Microsoft siết chặt chính sách bảo mật bằng cách mặc định chặn chạy Macro VBA trên các tài liệu Office tải về từ Internet, hacker đã chuyển sang đính kèm các tệp container như ISO, ZIP, LNK hoặc HTA để thực thi mã độc."
+    },
+    {
+      "id": 38,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Tường lửa (Firewall) hoạt động như thế nào theo định nghĩa trong bài giảng?",
+      "options": {
+        "A": "Là hệ thống chỉ hoạt động ở tầng vật lý của mô hình OSI",
+        "B": "Là thiết bị chỉ dùng để tăng tốc độ truyền mạng",
+        "C": "Là rào chắn giữa mạng tin cậy (trusted) và mạng không tin cậy (untrusted), kiểm soát luồng dữ liệu vào/ra",
+        "D": "Là phần mềm diệt virus quét toàn bộ hệ thống"
+      },
+      "answer": "C",
+      "explanation": "Tường lửa (Firewall) đóng vai trò lá chắn giữa vùng mạng nội bộ (Trusted) và mạng bên ngoài như Internet (Untrusted), áp đặt các quy tắc (rules) để cho phép hoặc ngăn chặn gói tin."
+    },
+    {
+      "id": 39,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Loại tường lửa nào hoạt động ở tầng mạng (Network layer), kiểm tra địa chỉ IP, loại gói, số cổng mà không mở gói tin để xem nội dung?",
+      "options": {
+        "A": "Packet Filtering Firewall",
+        "B": "Circuit Level Gateway Firewall",
+        "C": "Application Level Firewall",
+        "D": "Stateful Inspection Firewall"
+      },
+      "answer": "A",
+      "explanation": "Tường lửa lọc gói (Packet Filtering) hoạt động ở tầng Mạng (Network layer), chỉ kiểm tra thông tin trong tiêu đề (header) của gói tin như IP nguồn/đích, Port nguồn/đích, loại giao thức mà không xem nội dung dữ liệu (payload)."
+    },
+    {
+      "id": 40,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Circuit-Level Gateway Firewall hoạt động chủ yếu ở tầng nào và tập trung vào việc gì?",
+      "options": {
+        "A": "Tầng vật lý, kiểm tra tín hiệu điện",
+        "B": "Tầng ứng dụng, phân tích nội dung dữ liệu",
+        "C": "Tầng giao vận (Transport), giám sát quá trình bắt tay TCP (three-way handshake)",
+        "D": "Tầng liên kết dữ liệu, kiểm tra địa chỉ MAC"
+      },
+      "answer": "C",
+      "explanation": "Circuit-Level Gateway hoạt động tại tầng Transport (Giao vận), có nhiệm vụ xác minh tính hợp lệ của các kết nối TCP thông qua việc giám sát quá trình bắt tay 3 bước (SYN, SYN-ACK, ACK) trước khi thiết lập phiên."
+    },
+    {
+      "id": 41,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Stateful Inspection Firewall (SIF) có đặc điểm gì?",
+      "options": {
+        "A": "Chỉ hoạt động trong mạng không dây",
+        "B": "Chỉ lọc gói tin theo địa chỉ IP tĩnh",
+        "C": "Không thể giám sát trạng thái kết nối",
+        "D": "Kết hợp đặc điểm của packet filtering, circuit-level gateway và application-level firewall để bảo vệ toàn diện hơn"
+      },
+      "answer": "D",
+      "explanation": "Stateful Inspection Firewall theo dõi trạng thái của các kết nối (State Table) từ khi bắt đầu đến khi kết thúc, kết hợp việc lọc gói, kiểm tra phiên và phân tích tầng ứng dụng để ra quyết định bảo vệ chính xác."
+    },
+    {
+      "id": 42,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Trong kiến trúc tường lửa kết hợp, mô hình nào sử dụng một thiết bị có nhiều giao diện mạng (interface) khác nhau để phân vùng?",
+      "options": {
+        "A": "Multi-homed Firewall",
+        "B": "Screened Host",
+        "C": "Single firewall architecture",
+        "D": "Screened Subnet"
+      },
+      "answer": "A",
+      "explanation": "Kiến trúc Multi-homed Firewall sử dụng một thiết bị tường lửa duy nhất nhưng trang bị nhiều card mạng/giao diện (Interfaces) kết nối đến các phân vùng mạng riêng biệt (ví dụ: Internal, External, DMZ)."
+    },
+    {
+      "id": 43,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Nguyên tắc \"tối thiểu hoá quyền truy cập\" khi thiết kế tường lửa có nghĩa là gì?",
+      "options": {
+        "A": "Chỉ cho phép những dịch vụ, cổng và địa chỉ IP cần thiết hoạt động, giảm thiểu rủi ro bị tấn công",
+        "B": "Không cần ghi log hoạt động của tường lửa",
+        "C": "Chỉ dùng một tường lửa duy nhất cho toàn hệ thống",
+        "D": "Mở tất cả các cổng để thuận tiện quản trị"
+      },
+      "answer": "A",
+      "explanation": "Nguyên tắc \"Tối thiểu hóa quyền truy cập\" (Least Privilege) quy định mặc định cấm tất cả mọi truy cập, chỉ chủ động mở đúng các cổng, giao thức và địa chỉ IP thực sự cần thiết cho công việc."
+    },
+    {
+      "id": 44,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "NGFW (Next-Generation Firewall) khác biệt cốt lõi so với tường lửa truyền thống ở điểm nào?",
+      "options": {
+        "A": "NGFW chỉ lọc theo địa chỉ IP nguồn/đích giống tường lửa cũ",
+        "B": "NGFW có Deep Packet Inspection (DPI), Application -ID, User-ID và tích hợp IPS ngay trên thiết bị",
+        "C": "NGFW chỉ hoạt động trên nền tảng đám mây, không có bản phần cứng",
+        "D": "NGFW không thể giải mã và kiểm tra traffic HTTPS"
+      },
+      "answer": "B",
+      "explanation": "Tường lửa thế hệ mới (NGFW) vượt trội hơn tường lửa truyền thống nhờ khả năng kiểm tra sâu gói tin (DPI), định danh chính xác ứng dụng (Application-ID) và người dùng (User-ID) độc lập với số cổng, tích hợp sẵn hệ thống IPS."
+    },
+    {
+      "id": 45,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "WAF (Web Application Firewall) được thiết kế để chặn những loại tấn công nào theo danh mục OWASP Top 10?",
+      "options": {
+        "A": "Tấn công vật lý vào trung tâm dữ liệu",
+        "B": "Tấn công vào thuật toán mã hoá RSA",
+        "C": "Tấn công vào firmware của Access Point WiFi",
+        "D": "SQL Injection, XSS, SSRF, CSRF, brute-force đăng nhập"
+      },
+      "answer": "D",
+      "explanation": "WAF (Web Application Firewall) chuyên biệt bảo vệ các ứng dụng Web (Layer 7), phòng chống các lỗ hổng phổ biến theo danh mục OWASP Top 10 như SQLi, Cross-Site Scripting (XSS), SSRF, CSRF,..."
+    },
+    {
+      "id": 46,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Nguyên lý cốt lõi của kiến trúc Zero Trust là gì?",
+      "options": {
+        "A": "Chỉ áp dụng xác thực một lần duy nhất khi đăng nhập lần đầu",
+        "B": "Mặc định tin cậy mọi thiết bị đã ở trong mạng nội bộ",
+        "C": "\"Never trust, always verify\" — không mặc định tin cậy, mọi truy cập đều cần được xác thực và kiểm tra liên tục",
+        "D": "Loại bỏ hoàn toàn nhu cầu dùng tường lửa"
+      },
+      "answer": "C",
+      "explanation": "Triết lý của Zero Trust là \"Không bao giờ tin tưởng, luôn luôn xác thực\". Dù người dùng hay thiết bị đang ở bên trong mạng nội bộ vẫn phải được xác thực, phân quyền và kiểm tra an toàn liên tục."
+    },
+    {
+      "id": 47,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Vi phân đoạn mạng (Microsegmentation) nhằm mục tiêu gì?",
+      "options": {
+        "A": "Giới hạn khả năng một mối đe doạ lây lan theo chiều ngang (East-West) sau khi đã xâm nhập một điểm",
+        "B": "Tăng tốc độ truyền dữ liệu giữa các máy chủ",
+        "C": "Thay thế hoàn toàn vai trò của NGFW",
+        "D": "Giảm số lượng thiết bị cần quản lý trong mạng"
+      },
+      "answer": "A",
+      "explanation": "Microsegmentation (Vi phân đoạn mạng) chia nhỏ mạng thành các vùng an toàn độc lập đến tận cấp độ máy chủ/hệ thống ảo hóa, giúp ngăn chặn sự di chuyển chuyển tiếp theo chiều ngang (East-West movement) của kẻ tấn công."
+    },
+    {
+      "id": 48,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "SASE (Secure Access Service Edge) là mô hình hội tụ giữa những thành phần nào?",
+      "options": {
+        "A": "Hạ tầng mạng diện rộng (SD-WAN) và các dịch vụ bảo mật, cung cấp dưới dạng dịch vụ đám mây",
+        "B": "Hệ thống quản lý nhân sự và bảo mật vật lý",
+        "C": "Chỉ riêng các thiết bị IoT trong doanh nghiệp",
+        "D": "Chỉ riêng công nghệ mã hoá dữ liệu lưu trữ"
+      },
+      "answer": "A",
+      "explanation": "SASE (Secure Access Service Edge) kết hợp công nghệ mạng diện rộng định nghĩa bằng phần mềm (SD-WAN) với các dịch vụ bảo mật đám mây (SWG, CASB, FWaaS, ZTNA) thành một dịch vụ đồng nhất."
+    },
+    {
+      "id": 49,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Sự cố Target Corporation (2013) cho thấy nguyên nhân chính liên quan đến kiến trúc mạng là gì?",
+      "options": {
+        "A": "Do mật khẩu quản trị mặc định của tường lửa chưa đổi",
+        "B": "Do thiếu mã hoá traffic trên mạng WiFi nội bộ",
+        "C": "Thiếu phân vùng (segmentation) rõ ràng giữa hệ thống đối tác (HVAC) và hệ thống lõi POS",
+        "D": "Do chứng chỉ SSL của hệ thống hết hạn"
+      },
+      "answer": "C",
+      "explanation": "Vụ rò rỉ dữ liệu Target (2013) xảy ra do mạng nội bộ thiếu phân vùng hiệu quả: Hacker chiếm tài khoản của nhà thầu hệ thống điều hòa (HVAC), từ đó di chuyển ngang sang mạng thanh toán và tiếp cận máy POS."
+    },
+    {
+      "id": 50,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Nguyên nhân kỹ thuật chính dẫn đến sự cố Capital One (2019) là gì?",
+      "options": {
+        "A": "Khai thác lỗ hổng SSRF qua một WAF cấu hình sai, được cấp quyền (IAM role) quá rộng",
+        "B": "Tấn công DDoS làm sập hệ thống",
+        "C": "Lây nhiễm ransomware qua email phishing",
+        "D": "Khai thác lỗ hổng KRACK trên WiFi doanh nghiệp"
+      },
+      "answer": "A",
+      "explanation": "Trong sự cố Capital One (2019), kẻ tấn công khai thác lỗ hổng Server-Side Request Forgery (SSRF) trên một WAF bị cấu hình sai, lợi dụng quyền hạn IAM Role quá lớn của WAF để lấy trộm dữ liệu trên AWS S3."
+    },
+    {
+      "id": 51,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Sự cố Maersk bị tấn công bởi NotPetya (2017) cho thấy hạn chế lớn nào trong kiến trúc mạng?",
+      "options": {
+        "A": "Thiếu WAF cho ứng dụng web",
+        "B": "Không mã hoá dữ liệu khi truyền qua VPN",
+        "C": "Mạng nội bộ toàn cầu kết nối phẳng (flat network), thiếu vi phân đoạn khiến mã độc lây lan toàn hệ thống trong vài giờ",
+        "D": "Không có tường lửa tại biên mạng"
+      },
+      "answer": "C",
+      "explanation": "Mã độc NotPetya lây lan khắp tập đoàn Maersk trong vài giờ vì mạng nội bộ công ty là mạng phẳng (flat network), các văn phòng chi nhánh nối liên thông với nhau mà không có tường lửa ngăn chặn vi phân đoạn."
+    },
+    {
+      "id": 52,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "Theo nguyên tắc \"deny by default\" trong checklist triển khai tường lửa, điều gì cần được thực hiện?",
+      "options": {
+        "A": "Tắt hoàn toàn chức năng ghi log để tăng hiệu năng",
+        "B": "Mở toàn bộ cổng và chỉ chặn khi phát hiện tấn công",
+        "C": "Chỉ mở đúng dịch vụ/cổng cần thiết, mặc định từ chối mọi kết nối khác",
+        "D": "Cho phép mọi địa chỉ IP truy cập tự do vào mạng nội bộ"
+      },
+      "answer": "C",
+      "explanation": "Quy tắc \"Deny by default\" (Default Deny) yêu cầu thiết lập luật cuối cùng của tường lửa là CẤM TẤT CẢ (Deny All/Drop All), tất cả các lưu lượng muốn đi qua phải có luật cho phép (Allow) rõ ràng nằm ở trên."
+    },
+    {
+      "id": 53,
+      "chapter": "Bài 3 — Công nghệ tường lửa",
+      "text": "pfSense/OPNsense phù hợp nhất với đối tượng triển khai nào theo bài giảng?",
+      "options": {
+        "A": "Chỉ các tập đoàn đa quốc gia có ngân sách lớn",
+        "B": "Chỉ dùng cho thiết bị di động cá nhân",
+        "C": "Chỉ dùng cho hệ thống ngân hàng trung ương",
+        "D": "Phòng lab, đào tạo, doanh nghiệp nhỏ nhờ là giải pháp mã nguồn mở, miễn phí, linh hoạt"
+      },
+      "answer": "D",
+      "explanation": "pfSense và OPNsense là các hệ điều hành tường lửa mã nguồn mở dựa trên FreeBSD, rất phổ biến cho các môi trường lab, giảng dạy, và doanh nghiệp vừa và nhỏ vì chi phí thấp và tính tùy biến cao."
+    },
+    {
+      "id": 54,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "IDS (Intrusion Detection System) khác với IPS (Intrusion Prevention System) chủ yếu ở điểm nào?",
+      "options": {
+        "A": "IDS cần phần cứng chuyên dụng, IPS chỉ là phần mềm",
+        "B": "IDS chỉ giám sát và cảnh báo, còn IPS vừa phát hiện vừa chủ động ngăn chặn tấn công",
+        "C": "IDS và IPS là một hệ thống giống nhau hoàn toàn",
+        "D": "IDS chỉ hoạt động trên mạng không dây, IPS chỉ hoạt động trên mạng có dây"
+      },
+      "answer": "B",
+      "explanation": "IDS (Intrusion Detection System) hoạt động bị động: phát hiện và phát cảnh báo (Alert). IPS (Intrusion Prevention System) hoạt động chủ động: phát hiện và có khả năng ngăn chặn (Block/Drop) hành vi tấn công ngay lập tức."
+    },
+    {
+      "id": 55,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Network-based IDS (NIDS) khác Host-based IDS (HIDS) ở điểm nào?",
+      "options": {
+        "A": "NIDS và HIDS đều chỉ hoạt động theo phương pháp anomaly-based",
+        "B": "NIDS chỉ hoạt động trên thiết bị di động",
+        "C": "NIDS phân tích lưu lượng mạng, HIDS giám sát hoạt động trên từng máy chủ/máy trạm",
+        "D": "HIDS không thể phát hiện tấn công nội bộ"
+      },
+      "answer": "C",
+      "explanation": "NIDS (Network-based IDS) thu thập và phân tích các gói tin lưu thông trên phân đoạn mạng. HIDS (Host-based IDS) được cài trực tiếp lên từng máy tính để giám sát tệp hệ thống, log và tiến trình của máy đó."
+    },
+    {
+      "id": 56,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Nhược điểm chính của IDS theo bài giảng là gì?",
+      "options": {
+        "A": "Chỉ hoạt động được trên hệ điều hành Windows",
+        "B": "Luôn gây gián đoạn hoàn toàn dịch vụ mạng",
+        "C": "Không thể phát hiện bất kỳ loại tấn công nào",
+        "D": "Không ngăn chặn trực tiếp tấn công, dễ bị quá tải dữ liệu"
+      },
+      "answer": "D",
+      "explanation": "Nhược điểm chính của IDS là không ngăn chặn trực tiếp luồng tấn công mà chỉ cảnh báo, đồng thời dễ tạo ra lượng lớn cảnh báo (alert fatigue) và có nguy cơ bị quá tải khi lưu lượng mạng quá lớn."
+    },
+    {
+      "id": 57,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Cơ chế hoạt động \"Inline\" của IPS nghĩa là gì?",
+      "options": {
+        "A": "IPS chỉ giám sát một bản sao lưu lượng, không can thiệp trực tiếp",
+        "B": "IPS chỉ hoạt động định kỳ theo lịch quét",
+        "C": "IPS chỉ cảnh báo qua email mà không xử lý gì khác",
+        "D": "IPS hoạt động trực tiếp trên luồng dữ liệu, có thể chặn gói tin độc hại trước khi đến đích"
+      },
+      "answer": "D",
+      "explanation": "Đặt IPS ở chế độ \"Inline\" nghĩa là mọi lưu lượng mạng phải đi xuyên qua thiết bị IPS (như một cây cầu), cho phép IPS hủy (drop) các gói tin độc hại trước khi chúng tiếp cận mục tiêu."
+    },
+    {
+      "id": 58,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Phương pháp phát hiện \"Signature -based\" trong IDS/IPS hoạt động như thế nào?",
+      "options": {
+        "A": "Xác định hành vi bất thường so với mô hình chuẩn đã học",
+        "B": "Dùng deep learning để dự đoán tấn công chưa từng biết",
+        "C": "So khớp lưu lượng với mẫu tấn công đã biết trước",
+        "D": "Chỉ dựa vào đánh giá thủ công của quản trị viên"
+      },
+      "answer": "C",
+      "explanation": "Signature-based Detection (phát hiện dựa trên chữ ký) so sánh dữ liệu thu thập được với danh sách các mẫu nhận dạng/chữ ký (signatures) của các cuộc tấn công đã được định nghĩa từ trước."
+    },
+    {
+      "id": 59,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Trong các mô hình IDS/IPS, mô hình nào kết hợp cả NIDS và HIDS để tăng khả năng bảo vệ?",
+      "options": {
+        "A": "Cloud-based IDS/IPS",
+        "B": "Standalone IDS/IPS",
+        "C": "Hybrid IDS/IPS",
+        "D": "Distributed IDS/IPS"
+      },
+      "answer": "C",
+      "explanation": "Mô hình IDS/IPS lai (Hybrid) kết hợp cả giám sát lưu lượng mạng (NIDS) và giám sát tại từng máy chủ nội bộ (HIDS) để tạo nên hệ thống phòng ngừa nhiều lớp."
+    },
+    {
+      "id": 60,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "NDR (Network Detection and Response) khác biệt với IDS/IPS truyền thống chủ yếu ở điểm nào?",
+      "options": {
+        "A": "NDR không thể giám sát traffic đã mã hoá dưới bất kỳ hình thức nào",
+        "B": "NDR tập trung phát hiện dựa trên hành vi bằng AI/ML và có khả năng tự động cô lập, điều tra sâu (threat hunting)",
+        "C": "NDR chỉ phát hiện tấn công vật lý vào máy chủ",
+        "D": "NDR chỉ hoạt động trên thiết bị di động cá nhân"
+      },
+      "answer": "B",
+      "explanation": "NDR (Network Detection and Response) cải tiến vượt bậc so với IDS/IPS nhờ phân tích hành vi lưu lượng toàn mạng bằng AI/ML, phát hiện mối đe doạ nâng cao và chủ động phản ứng tự động."
+    },
+    {
+      "id": 61,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "XDR (Extended Detection and Response) có điểm mạnh nổi bật nào so với các công cụ rời rạc?",
+      "options": {
+        "A": "Chỉ hoạt động hiệu quả với tấn công DoS đơn giản",
+        "B": "Thay thế hoàn toàn vai trò của con người trong SOC",
+        "C": "Chỉ giám sát duy nhất lưu lượng mạng biên",
+        "D": "Hợp nhất dữ liệu từ mạng, endpoint, email, cloud và danh tính để phát hiện tấn công đa giai đoạn"
+      },
+      "answer": "D",
+      "explanation": "XDR (Extended Detection and Response) thu thập và liên kết dữ liệu từ nhiều lớp an ninh khác nhau (mạng, máy trạm, đám mây, email, danh tính) để mang lại cái nhìn toàn cảnh về cuộc tấn công phức tạp."
+    },
+    {
+      "id": 62,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "UEBA (User and Entity Behavior Analytics) phát hiện mối đe doạ dựa trên nguyên lý nào?",
+      "options": {
+        "A": "Chỉ quét các tệp tin thực thi trên máy chủ",
+        "B": "Chỉ áp dụng được cho hệ thống không dây",
+        "C": "Xây dựng hồ sơ hành vi (baseline) của người dùng/thực thể theo thời gian để phát hiện sai lệch bất thường",
+        "D": "So khớp chữ ký tấn công đã biết trong gói tin"
+      },
+      "answer": "C",
+      "explanation": "UEBA phân tích hành vi của người dùng và thiết bị để thiết lập một chuẩn hành vi bình thường (baseline). Khi có hành vi vượt quá ngưỡng chuẩn (như đăng nhập ở vị trí lạ, tải dung lượng bất thường), UEBA sẽ gắn cờ cảnh báo."
+    },
+    {
+      "id": 63,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Honeypot trong kiến trúc giám sát an ninh mạng có vai trò gì?",
+      "options": {
+        "A": "Mã hoá toàn bộ traffic ra khỏi mạng",
+        "B": "Thay thế hoàn toàn vai trò của firewall biên",
+        "C": "Chỉ dùng để tăng tốc độ xử lý mạng",
+        "D": "Là hệ thống giả lập làm \"mồi nhử\" thu hút kẻ tấn công, giú p phát hiện sớm với rất ít false positive"
+      },
+      "answer": "D",
+      "explanation": "Honeypot (hũ mật) là một hệ thống mồi nhử được cố tình thiết lập có vẻ yếu kém để thu hút kẻ tấn công. Vì người dùng hợp lệ không bao giờ truy cập Honeypot, mọi tương tác với Honeypot đều được coi là hành vi xâm nhập (tỷ lệ báo động giả cực thấp)."
+    },
+    {
+      "id": 64,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "SOAR (Security Orchestration, Automation and Response) có chức năng chính nào?",
+      "options": {
+        "A": "Chỉ dùng để mã hoá dữ liệu lưu trữ",
+        "B": "Tự động hoá phản ứng — khi IDS/IPS phát cảnh báo, SOAR có thể tự động cô lập máy, chặn IP, mở ticket điều tra",
+        "C": "Chỉ lưu trữ log trong thời gian dài",
+        "D": "Thay thế hoàn toàn chức năng xác thực người dùng"
+      },
+      "answer": "B",
+      "explanation": "SOAR (Security Orchestration, Automation and Response) chuẩn hóa và tự động hóa quy trình phản ứng sự cố theo các kịch bản định sẵn (playbooks), giúp xử lý cảnh báo với tốc độ cao mà không cần can thiệp thủ công."
+    },
+    {
+      "id": 65,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Sự cố Target (2013) nhìn từ góc độ IDS/IPS cho thấy bài học gì?",
+      "options": {
+        "A": "Hệ thống phát hiện đã cảnh báo đúng nhưng đội vận hành không xử lý kịp thời do alert fatigue",
+        "B": "Tổ chức không hề triển khai bất kỳ công cụ giám sát nào",
+        "C": "Hệ thống hoàn toàn không có khả năng phát hiện bất kỳ dấu hiệu bất thường nào",
+        "D": "Lỗi hoàn toàn do thiết bị phần cứng bị hỏng vật lý"
+      },
+      "answer": "A",
+      "explanation": "Trong vụ Target (2013), hệ thống FireEye IPS đã phát hiện và cảnh báo về mã độc, nhưng đội ngũ bảo mật đã bỏ qua hoặc không xử lý kịp thời do bị quá tải bởi hàng ngàn cảnh báo mỗi ngày (Alert Fatigue)."
+    },
+    {
+      "id": 66,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Sự cố Equifax (2017) nhìn từ góc độ giám sát cho thấy nguyên nhân nào?",
+      "options": {
+        "A": "Chỉ do lỗi cấu hình VLAN trên switch mạng",
+        "B": "Thiết bị kiểm tra (inspection) traffic mã hoá ngừng hoạt động do chứng chỉ SSL hết hạn mà không ai phát hiện",
+        "C": "Không có bất kỳ công cụ giám sát mạng nào được triển khai",
+        "D": "Hệ thống IDS bị tấn công DDoS làm sập hoàn toàn"
+      },
+      "answer": "B",
+      "explanation": "Trong vụ Equifax (2017), công cụ giải mã và giám sát luồng dữ liệu SSL/TLS bị gián đoạn hoạt động suốt 19 tháng do chứng chỉ số bảo mật bị hết hạn mà không ai gia hạn, khiến kẻ tấn công thoải mái trích xuất dữ liệu."
+    },
+    {
+      "id": 67,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Botnet Mirai (2016) cho thấy điểm yếu lớn nào trong giám sát an ninh mạng?",
+      "options": {
+        "A": "Không liên quan gì đến vấn đề mật khẩu mặc định",
+        "B": "Chỉ ảnh hưởng đến máy chủ email doanh nghiệp",
+        "C": "Chỉ xảy ra do lỗi phần mềm diệt virus hết hạn bản quyền",
+        "D": "Thiết bị IoT thường không có khả năng cài agent giám sát (HIDS) như máy chủ thông thường"
+      },
+      "answer": "D",
+      "explanation": "Botnet Mirai lây nhiễm hàng loạt thiết bị IoT (camera, router) vì các thiết bị này có phần cứng hạn chế, không thể cài đặt các đại lý giám sát an ninh (HIDS agent) hoặc cập nhật bản vá dễ dàng."
+    },
+    {
+      "id": 68,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "MITRE ATT&CK Framework được dùng để làm gì trong hoạt động threat hunting?",
+      "options": {
+        "A": "Là khung phân loại kỹ thuật tấn công phổ biến, dùng làm bản đồ tham chiếu cho threat hunting và đánh giá độ bao phủ của IDS/IPS",
+        "B": "Là công cụ quét virus miễn phí",
+        "C": "Là chuẩn chứng nhận an toàn thông tin quốc tế",
+        "D": "Là giao thức mã hoá dữ liệu trong IDS"
+      },
+      "answer": "A",
+      "explanation": "MITRE ATT&CK là ma trận tri thức chuẩn hóa về các chiến thuật, kỹ thuật và quy trình (TTPs) mà kẻ tấn công thực tế sử dụng, giúp các chuyên gia đánh giá và thiết lập luật cho IDS/IPS."
+    },
+    {
+      "id": 69,
+      "chapter": "Bài 4 — Hệ thống phát hiện & phòng chống xâm nhập (IDS/IPS)",
+      "text": "Thách thức lớn khi ứng dụng AI/ML vào IDS/IPS là gì?",
+      "options": {
+        "A": "AI/ML không cần dữ liệu huấn luyện để hoạt động",
+        "B": "AI/ML chỉ hoạt động được với mạng có dây, không hoạt động với mạng không dây",
+        "C": "False positive vẫn là vấn đề lớn, và kẻ tấn công có thể dùng adversarial attack để đánh lừa mô hình AI",
+        "D": "AI/ML không thể cài đặt trên bất kỳ hệ thống nào"
+      },
+      "answer": "C",
+      "explanation": "Các mô hình AI/ML trong IDS/IPS thường gặp tỷ lệ báo động giả (False Positive) cao khi môi trường mạng thay đổi, đồng thời dễ bị tấn công đối kháng (Adversarial Machine Learning) để làm sai lệch mô hình."
+    },
+    {
+      "id": 70,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "WEP (Wired Equivalent Privacy) dựa trên thuật toán mã hoá nào?",
+      "options": {
+        "A": "AES-CCMP",
+        "B": "RC4",
+        "C": "RSA-2048",
+        "D": "SAE"
+      },
+      "answer": "B",
+      "explanation": "Giao thức bảo mật WiFi đời đầu WEP (Wired Equivalent Privacy) sử dụng thuật toán mã hóa chuỗi RC4 kết hợp với Véc-tơ khởi tạo IV (Initialization Vector) 24-bit."
+    },
+    {
+      "id": 71,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "Nhược điểm nghiêm trọng nhất của WEP theo bài giảng là gì?",
+      "options": {
+        "A": "Chỉ hoạt động trên băng tần 5GHz",
+        "B": "Không hỗ trợ thiết bị cũ",
+        "C": "IV (Initialization Vector) ngắn và tái sử dụng, dễ bị phá trong vài phút bằng công cụ như Aircrack-ng",
+        "D": "Không thể cấu hình trên bất kỳ Access Point nào"
+      },
+      "answer": "C",
+      "explanation": "WEP sử dụng độ dài IV quá ngắn (24-bit), dẫn đến việc trùng lặp IV xảy ra thường xuyên trên mạng có nhiều lưu lượng. Kẻ tấn công có thể thu thập đủ gói tin và bẻ khóa WEP chỉ trong vài phút bằng Aircrack-ng."
+    },
+    {
+      "id": 72,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "WPA2 sử dụng cơ chế mã hoá nào, mạnh hơn TKIP của WPA?",
+      "options": {
+        "A": "DES",
+        "B": "RC4 cải tiến",
+        "C": "AES-CCMP",
+        "D": "MD5"
+      },
+      "answer": "C",
+      "explanation": "WPA2 thay thế thuật toán mã hóa TKIP yếu kém của WPA bằng cơ chế mã hóa mạnh mẽ CCMP dựa trên tiêu chuẩn mã hóa nâng cao AES (Advanced Encryption Standard)."
+    },
+    {
+      "id": 73,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "WPA3 cải tiến bảo mật bằng cơ chế xác thực nào để chống tấn công từ điển hiệu quả hơn WPA2-PSK?",
+      "options": {
+        "A": "MD5 kết hợp salt",
+        "B": "SAE (Simultaneous Authentication of Equals)",
+        "C": "Giao thức Kerberos",
+        "D": "RC4 nâng cấp"
+      },
+      "answer": "B",
+      "explanation": "WPA3 giới thiệu giao thức xác thực SAE (còn gọi là Dragonfly Handshake) thay thế cho PSK (Pre-Shared Key) của WPA2, giúp chống lại các cuộc tấn công dò mật khẩu ngoại tuyến (offline dictionary attacks)."
+    },
+    {
+      "id": 74,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "Chế độ \"Enterprise\" trong WPA2/WPA3 sử dụng phương thức xác thực nào?",
+      "options": {
+        "A": "Mật khẩu chia sẻ chung (PSK) cho mọi người dùng",
+        "B": "Chỉ dựa vào địa chỉ MAC của thiết bị",
+        "C": "802.1X/EAP thông qua máy chủ RADIUS",
+        "D": "Không cần xác thực gì cả"
+      },
+      "answer": "C",
+      "explanation": "Chế độ Enterprise trên WPA2/WPA3 không dùng mật khẩu chung mà bắt buộc từng người dùng xác thực thông qua chuẩn 802.1X/EAP với một máy chủ xác thực trung tâm (như RADIUS Server)."
+    },
+    {
+      "id": 75,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "Tấn công Deauthentication nhằm mục đích gì?",
+      "options": {
+        "A": "Tăng tốc độ kết nối WiFi cho người dùng hợp lệ",
+        "B": "Thay đổi vĩnh viễn mật khẩu của Access Point",
+        "C": "Mã hoá lại toàn bộ traffic trên mạng",
+        "D": "Gửi khung deauthentication để buộc máy trạm xác thực lại, kết hợp với AP giả mạo để đánh lừa kết nối"
+      },
+      "answer": "D",
+      "explanation": "Tấn công Deauthentication gửi các khung ngắt kết nối giả mạo địa chỉ của AP để ngắt kết nối của nạn nhân, buộc nạn nhân kết nối lại (để bắt 4-way handshake) hoặc dụ nạn nhân nối vào một AP giả mạo (Evil Twin)."
+    },
+    {
+      "id": 76,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "Lỗ hổng KRACK (2017) nằm ở đâu trong giao thức WPA2?",
+      "options": {
+        "A": "Trong giao thức RADIUS",
+        "B": "Trong quy trình bắt tay 4 bước (4-way handshake)",
+        "C": "Trong thuật toán AES-CCMP",
+        "D": "Trong cơ chế SAE của WPA3"
+      },
+      "answer": "B",
+      "explanation": "Lỗ hổng KRACK (Key Reinstallation Attacks) phát hiện năm 2017 nằm trong chính thiết kế của quy trình bắt tay 4 bước (4-way handshake) của WPA2, cho phép kẻ tấn công ép thiết bị cài đặt lại khóa đã qua sử dụng."
+    },
+    {
+      "id": 77,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "PMF (Protected Management Frames) trong WPA3 có tác dụng gì?",
+      "options": {
+        "A": "Chỉ áp dụng riêng cho mạng có dây",
+        "B": "Mã hoá dữ liệu lưu trữ trên Access Point",
+        "C": "Bảo vệ các khung quản lý, giảm hiệu quả của tấn công deauthentication/disassociation",
+        "D": "Tăng tốc độ truyền dữ liệu không dây"
+      },
+      "answer": "C",
+      "explanation": "PMF (Protected Management Frames - IEEE 802.11w) mã hóa và bảo vệ tính toàn vẹn của các khung quản lý không dây, ngăn chặn kẻ tấn công giả mạo khung Deauth/Disassociation để làm rớt mạng."
+    },
+    {
+      "id": 78,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "OWE (Opportunistic Wireless Encryption / Wi-Fi Enhanced Open) giải quyết vấn đề gì?",
+      "options": {
+        "A": "Thay thế hoàn toàn giao thức 802.1X",
+        "B": "Chỉ áp dụng cho mạng WiFi doanh nghiệp có RADIUS",
+        "C": "Mã hoá traffic ngay cả trên các mạng WiFi mở (không mật khẩu) như tại quán cà phê, sân bay",
+        "D": "Tăng tốc độ phát WiFi lên gấp đôi"
+      },
+      "answer": "C",
+      "explanation": "OWE (Wi-Fi Enhanced Open) sử dụng cơ chế trao đổi khóa Diffie-Hellman để mã hóa lưu lượng giữa thiết bị và AP trên các mạng WiFi mở mà người dùng không cần phải nhập mật khẩu."
+    },
+    {
+      "id": 79,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "Lỗ hổng Dragonblood (2019) được phát hiện trong cơ chế nào của WPA3?",
+      "options": {
+        "A": "Cơ chế PMF",
+        "B": "Cơ chế OWE",
+        "C": "Cơ chế SAE",
+        "D": "Cơ chế 802.1X"
+      },
+      "answer": "C",
+      "explanation": "Dragonblood (2019) là tập hợp các lỗ hổng liên quan đến rò rỉ kênh bên (side-channel) và tính toán liên quan đến phép toán đường cong elip trong cơ chế xác thực SAE của WPA3."
+    },
+    {
+      "id": 80,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "NAC (Network Access Control) có chức năng cốt lõi nào?",
+      "options": {
+        "A": "Chỉ cấp phát địa chỉ IP động cho thiết bị",
+        "B": "Kiểm tra \"sức khoẻ\" thiết bị (bản vá, antivirus) trước khi cho phép kết nối vào mạng, có thể cách ly thiết bị không đạt chuẩn",
+        "C": "Chỉ hoạt động với mạng có dây, không áp dụng cho WLAN",
+        "D": "Thay thế hoàn toàn vai trò xác thực của RADIUS"
+      },
+      "answer": "B",
+      "explanation": "NAC (Network Access Control) kiểm tra tuân thủ chính sách an toàn (chẳng hạn kiểm tra xem máy đã cập nhật OS, cài phần mềm diệt virus chưa) trước khi cấp quyền truy cập mạng, cô lập các thiết bị không đủ điều kiện."
+    },
+    {
+      "id": 81,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "Công cụ Firesheep (2010) minh hoạ rủi ro gì của WiFi công cộng?",
+      "options": {
+        "A": "Rủi ro bị tấn công DDoS từ xa",
+        "B": "Rủi ro mất kết nối Internet hoàn toàn",
+        "C": "Rủi ro Access Point bị quá nhiệt",
+        "D": "Cho phép chiếm phiên đăng nhập (session hijacking) của người dùng khác trên mạng WiFi mở không mã hoá"
+      },
+      "answer": "D",
+      "explanation": "Công cụ Firesheep (2010) là một add-on trình duyệt cho phép bất kỳ ai cũng có thể dễ dàng bắt các cookie phiên làm việc chưa mã hóa qua WiFi công cộng để chiếm quyền truy cập tài khoản (Facebook, Twitter,...) của người khác."
+    },
+    {
+      "id": 82,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "Sự cố TJX Companies (2005 –2007) khởi nguồn từ điểm yếu của giao thức nào?",
+      "options": {
+        "A": "WPA3-SAE",
+        "B": "OWE",
+        "C": "WEP tại hệ thống WiFi của một cửa hàng",
+        "D": "802.1X/EAP-TLS"
+      },
+      "answer": "C",
+      "explanation": "Sự cố TJX (2005-2007) làm rò rỉ hơn 45 triệu thẻ ngân hàng. Hacker đã đứng ở bãi đỗ xe đột nhập vào mạng nội bộ công ty thông qua sóng WiFi sử dụng mã hóa yếu kém WEP tại một cửa hàng Marshalls."
+    },
+    {
+      "id": 83,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "Đối với tấn công Rogue AP (giả mạo điểm truy cập), biện pháp phòng chống chủ yếu theo bài giảng là gì?",
+      "options": {
+        "A": "Tắt hoàn toàn WiFi trong doanh nghiệp",
+        "B": "Không cần biện pháp gì vì Rogue AP không gây hại",
+        "C": "Chỉ cần đổi SSID định kỳ mỗi ngày",
+        "D": "Sử dụng các công cụ quản trị mạng/WIDS-WIPS để phát hiện sự có mặt của thiết bị lạ"
+      },
+      "answer": "D",
+      "explanation": "Để chống lại các Rogue AP (AP cắm chui/giả mạo), doanh nghiệp cần triển khai hệ thống WIDS/WIPS (Wireless IDS/IPS) để liên tục quét không gian tần số không dây và cảnh báo khi phát hiện AP lạ kết nối vào hạ tầng."
+    },
+    {
+      "id": 84,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "Trong mô hình triển khai an ninh WLAN cho doanh nghiệp, việc phân tách VLAN cho khách và nội bộ nhằm mục đích gì?",
+      "options": {
+        "A": "Không có mục đích bảo mật nào, chỉ để tiện quản lý",
+        "B": "Tăng tốc độ phát sóng WiFi",
+        "C": "Giới hạn WLAN khách chỉ truy cập Internet, không vào được tài nguyên nội bộ quan trọng",
+        "D": "Giảm số lượng Access Point cần lắp đặt"
+      },
+      "answer": "C",
+      "explanation": "Phân tách VLAN cho Khách (Guest VLAN) giúp đảm bảo thiết bị của khách chỉ được đi ra Internet và bị cách ly hoàn toàn với vùng mạng nội bộ chứa dữ liệu nhạy cảm của doanh nghiệp."
+    },
+    {
+      "id": 85,
+      "chapter": "Bài 5 — An ninh mạng WLAN",
+      "text": "WiFi 6E có đặc điểm bảo mật đáng chú ý nào so với các chuẩn WiFi trước?",
+      "options": {
+        "A": "Chỉ hoạt động được trong phạm vi rất hẹp dưới 5 mét",
+        "B": "Loại bỏ hoàn toàn khả năng xác thực 802.1X",
+        "C": "Vẫn hỗ trợ đầy đủ WEP để tương thích thiết bị cũ",
+        "D": "Mở rộng sang băng tần 6GHz và bắt buộc dùng WPA3 (không hỗ trợ ngược WPA2)"
+      },
+      "answer": "D",
+      "explanation": "Chuẩn WiFi 6E mở rộng hoạt động trên băng tần 6GHz và đưa ra quy định bảo mật bắt buộc: TẤT CẢ thiết bị hoạt động trên dải 6GHz phải sử dụng chuẩn bảo mật WPA3 (loại bỏ hoàn toàn khả năng hỗ trợ ngược WPA2)."
+    },
+    {
+      "id": 86,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "ISO/IEC 27002:2005 cung cấp bộ quy tắc thực hành gồm bao nhiêu lĩnh vực kiểm soát chính?",
+      "options": {
+        "A": "7 lĩnh vực",
+        "B": "11 lĩnh vực",
+        "C": "14 lĩnh vực",
+        "D": "18 lĩnh vực"
+      },
+      "answer": "B",
+      "explanation": "Tiêu chuẩn ISO/IEC 27002:2005 bao gồm 11 lĩnh vực kiểm soát (Control Domains) như: Chính sách bảo mật, An toàn nhân sự, Bảo mật vật lý, Quản lý truy cập,..."
+    },
+    {
+      "id": 87,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "Khác biệt cơ bản giữa ISO/IEC 27001 và ISO/IEC 27002 là gì?",
+      "options": {
+        "A": "Hai tiêu chuẩn này hoàn toàn giống nhau về nội dung và mục đích",
+        "B": "27001 chỉ mang tính hướng dẫn, 27002 là tiêu chuẩn chứng nhận",
+        "C": "27002 chỉ áp dụng cho ngành ngân hàng, 27001 áp dụng cho mọi ngành",
+        "D": "27001 là tiêu chuẩn chứng nhận (có thể đánh giá, cấp chứng  chỉ), 27002 chỉ mang tính hướng dẫn thực hành"
+      },
+      "answer": "D",
+      "explanation": "ISO/IEC 27001 đưa ra các yêu cầu cho Hệ thống Quản lý An toàn Thông tin (ISMS) dùng để đánh giá và cấp chứng nhận. ISO/IEC 27002 đóng vai trò là tài liệu hướng dẫn chi tiết cách triển khai các biện pháp kiểm soát đó."
+    },
+    {
+      "id": 88,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "ISO/IEC 15408 (Common Criteria) được dùng để làm gì?",
+      "options": {
+        "A": "Đánh giá và chứng nhận mức bảo đảm an ninh của sản phẩm/hệ thống CNTT như hệ điều hành, firewall, thẻ thông minh",
+        "B": "Quản lý rủi ro an toàn thông tin tổng thể của tổ chức",
+        "C": "Quy định về bảo mật dữ liệu thẻ thanh toán",
+        "D": "Quy định yêu cầu với mô-đun mật mã của chính phủ Mỹ"
+      },
+      "answer": "A",
+      "explanation": "ISO/IEC 15408 (thường gọi là Common Criteria - CC) cung cấp một khung đánh giá độc lập về tính năng và mức độ tin cậy an ninh (EAL1 đến EAL7) của các sản phẩm công nghệ thông tin."
+    },
+    {
+      "id": 89,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "PCI DSS áp dụng bắt buộc cho đối tượng nào?",
+      "options": {
+        "A": "Chỉ áp dụng cho các trường đại học",
+        "B": "Chỉ các cơ quan chính phủ Hoa Kỳ",
+        "C": "Tất cả tổ chức lưu trữ, xử lý hoặc truyền dữ liệu thẻ thanh toán",
+        "D": "Chỉ các nhà sản xuất phần cứng mật mã"
+      },
+      "answer": "C",
+      "explanation": "PCI DSS (Payment Card Industry Data Security Standard) là tiêu chuẩn an ninh bắt buộc áp dụng cho mọi tổ chức tham gia vào quá trình xử lý, lưu trữ hoặc truyền tải dữ liệu thẻ thanh toán (Visa, Mastercard,...)."
+    },
+    {
+      "id": 90,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "FIPS 140-2 (và phiên bản kế tiếp FIPS 140 -3) do cơ quan nào ban hành và quy định về điều gì?",
+      "options": {
+        "A": "EU ban hành, quy định về bảo vệ dữ liệu cá nhân",
+        "B": "PCI SSC ban hành, quy định về bảo mật thẻ thanh toán",
+        "C": "NIST ban hành, quy định yêu cầu bảo mật đối với mô-đun mật mã (cryptographic modules)",
+        "D": "ISO ban hành, quy định về quản lý rủi ro"
+      },
+      "answer": "C",
+      "explanation": "FIPS 140-2 / FIPS 140-3 là tiêu chuẩn do Viện Tiêu chuẩn và Công nghệ Quốc gia Mỹ (NIST) ban hành nhằm phê duyệt và chứng nhận các mô-đun phần cứng/phần mềm mật mã."
+    },
+    {
+      "id": 91,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "Luật An toàn thông tin mạng Việt Nam (số 86/2 015/QH13) có hiệu lực từ ngày nào?",
+      "options": {
+        "A": "01/7/2015",
+        "B": "01/01/2016",
+        "C": "01/7/2016",
+        "D": "19/11/2015"
+      },
+      "answer": "C",
+      "explanation": "Luật An toàn thông tin mạng số 86/2015/QH13 được Quốc hội Việt Nam thông qua ngày 19/11/2015 và chính thức có hiệu lực thi hành từ ngày 01/07/2016."
+    },
+    {
+      "id": 92,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "Theo Luật An toàn thông tin mạng Việt Nam, hệ thống thông tin được phân loại theo mấy cấp độ dựa trên mức ảnh hưởng khi bị sự cố?",
+      "options": {
+        "A": "Cấp độ 1–6",
+        "B": "Cấp độ 1–3",
+        "C": "Cấp độ 1–5",
+        "D": "Cấp độ 1–4"
+      },
+      "answer": "C",
+      "explanation": "Theo Luật ATTTM Việt Nam (và Nghị định 85/2016/NĐ-CP), các hệ thống thông tin được phân loại bảo vệ theo 5 cấp độ tăng dần (từ Cấp độ 1 đến Cấp độ 5) dựa trên mức độ ảnh hưởng khi bị phá hoại."
+    },
+    {
+      "id": 93,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "ISO/IEC 27001:2022 thay đổi cấu trúc Annex A như thế nào so với phiên bản 2013?",
+      "options": {
+        "A": "Loại bỏ hoàn toàn khái niệm Annex A",
+        "B": "Tăng từ 93 lên 114 biện pháp kiểm soát",
+        "C": "Rút gọn từ 114 xuống 93 biện pháp kiểm soát, nhóm t heo 4 chủ đề: Tổ chức, Con người, Vật lý, Công nghệ",
+        "D": "Giữ nguyên hoàn toàn 133 biện pháp kiểm soát như ISO 27002:2005"
+      },
+      "answer": "C",
+      "explanation": "Phiên bản ISO/IEC 27001:2022 tái cấu trúc Annex A, cô đọng số lượng biện pháp kiểm soát từ 114 xuống còn 93 kiểm soát và tái sắp xếp thành 4 nhóm chính: Organizational, People, Physical, Technological."
+    },
+    {
+      "id": 94,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "ISO/IEC 13335 (quản lý rủi ro) đã được thay thế bởi tiêu chuẩn nào hiện nay?",
+      "options": {
+        "A": "ISO/IEC 27017",
+        "B": "ISO/IEC 27701",
+        "C": "ISO/IEC 27005",
+        "D": "ISO 22301"
+      },
+      "answer": "C",
+      "explanation": "Bộ tiêu chuẩn cũ ISO/IEC 13335 về quản lý an toàn công nghệ thông tin đã được thay thế hoàn toàn bởi tiêu chuẩn ISO/IEC 27005 chuyên về Quản lý Rủi ro An toàn Thông tin."
+    },
+    {
+      "id": 95,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "ISO/IEC 27701 mở rộng ISMS thành hệ thống quản lý nào?",
+      "options": {
+        "A": "Hệ thống Quản lý Thông tin Riêng tư (PIMS), hỗ trợ tuân thủ GDPR hoặc Nghị định 13/2023",
+        "B": "Hệ thống quản lý sản phẩm Common Criteria",
+        "C": "Hệ thống quản lý mã hoá dữ liệu",
+        "D": "Hệ thống quản lý tính liên tục kinh doanh (BCM)"
+      },
+      "answer": "A",
+      "explanation": "ISO/IEC 27701 là tiêu chuẩn mở rộng của ISO/IEC 27001, hướng dẫn xây dựng Hệ thống Quản lý Thông tin Riêng tư (PIMS - Privacy Information Management System), giúp tổ chức đáp ứng các quy định bảo vệ dữ liệu cá nhân như GDPR hay Nghị định 13."
+    },
+    {
+      "id": 96,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "NIST Cybersecurity Framework (CSF) 2.0 bổ sung chức năng cốt lõi mới nào so với phiên bản trước?",
+      "options": {
+        "A": "Govern (Quản trị) — nhấn mạnh vai trò giám sát của lãnh đạo cấp cao",
+        "B": "Recover",
+        "C": "Detect",
+        "D": "Identify"
+      },
+      "answer": "A",
+      "explanation": "NIST CSF 2.0 đã bổ sung thêm chức năng cốt lõi thứ 6 là Govern (Quản trị) bên cạnh 5 chức năng cũ (Identify, Protect, Detect, Respond, Recover) nhằm nhấn mạnh vai trò chiến lược của quản trị và lãnh đạo."
+    },
+    {
+      "id": 97,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "Khác biệt chính giữa NIST CSF và ISO/IEC 27001 là gì?",
+      "options": {
+        "A": "Hai khung này hoàn toàn giống nhau về cách thức đánh giá",
+        "B": "NIST CSF chỉ dùng cho hệ thống thẻ thanh toán",
+        "C": "NIST CSF là khung tham chiếu linh hoạt, không phải chuẩn chứng nhận; ISO 27001 là chuẩn chứng nhận chính thức",
+        "D": "ISO 27001 chỉ áp dụng tại Hoa Kỳ, NIST CSF áp dụng toàn cầu"
+      },
+      "answer": "C",
+      "explanation": "ISO/IEC 27001 là chuẩn có thể đánh giá và cấp chứng chỉ tuân thủ (certification). Trong khi đó, NIST CSF là một khung hướng dẫn mang tính tự nguyện, linh hoạt giúp tổ chức cải thiện năng lực an ninh mạng."
+    },
+    {
+      "id": 98,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "SOC 2 Type I và Type II khác nhau ở điểm nào?",
+      "options": {
+        "A": "Type II chỉ đánh giá bảo mật vật lý của trung tâm dữ liệu",
+        "B": "Type I đánh giá thiết kế kiểm soát tại một thời điểm; Type II đánh giá hiệu quả vận hành thực tế qua một khoảng thời gian (6–12 tháng)",
+        "C": "Hai loại báo cáo này có nội dung hoàn toàn giống nhau",
+        "D": "Type I chỉ áp dụng cho ngân hàng; Type II chỉ áp dụng cho công ty công nghệ"
+      },
+      "answer": "B",
+      "explanation": "Báo cáo SOC 2 Type I chỉ đánh giá tính thích hợp trong thiết kế các biện pháp kiểm soát tại một mốc thời điểm cụ thể. SOC 2 Type II đánh giá cả thiết kế và hiệu quả vận hành thực tế của các kiểm soát đó trong một khoảng thời gian dài (thường từ 6 đến 12 tháng)."
+    },
+    {
+      "id": 99,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "Sự cố Heartland Payment Systems (2008) minh hoạ bài học quan trọng nào về compliance?",
+      "options": {
+        "A": "Tuân thủ chuẩn (compliance) tại một thời điểm không đảm bảo an toàn liên tục — \"compliance ≠ security\"",
+        "B": "Chuẩn ISO 27001 đủ để thay thế hoàn toàn PCI DSS",
+        "C": "PCI DSS hoàn toàn không cần thiết với doanh nghiệp thanh toán",
+        "D": "Chỉ cần đạt chứng chỉ một lần là an toàn vĩnh viễn"
+      },
+      "answer": "A",
+      "explanation": "Heartland Payment Systems đã đạt chứng nhận PCI DSS ngay trước khi bị phát hiện tấn công rò rỉ dữ liệu thẻ lớn. Bài học rút ra là: Tuân thủ chứng chỉ tại một mốc thời điểm không đồng nghĩa với việc hệ thống luôn an toàn liên tục."
+    },
+    {
+      "id": 100,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "GDPR (General Data Protection Regulation) của EU có phạm vi áp dụng như thế nào?",
+      "options": {
+        "A": "Chỉ áp dụng cho các cơ quan chính phủ",
+        "B": "Chỉ áp dụng cho tổ chức có trụ sở tại EU",
+        "C": "Chỉ áp dụng cho ngành ngân hàng",
+        "D": "Áp dụng cho bất kỳ tổ chức nào xử lý dữ liệu cá nhân của công dân EU, kể cả khi không đặt trụ sở tại EU"
+      },
+      "answer": "D",
+      "explanation": "GDPR có hiệu lực ngoại lãnh thổ (extraterritorial reach): Mọi tổ chức trên thế giới, dù không đặt văn phòng tại EU, nhưng nếu thu thập, xử lý dữ liệu cá nhân của cư dân EU đều phải tuân thủ nghiêm ngặt GDPR."
+    },
+    {
+      "id": 101,
+      "chapter": "Bài 6 — Chuẩn an toàn thông tin",
+      "text": "Nghị định 13/2023/NĐ-CP của Việt Nam quy định về nội dung gì?",
+      "options": {
+        "A": "Quy định về cấp phép kinh doanh thiết bị mạng",
+        "B": "Quy định về tiêu chuẩn mã hoá mô-đun mật mã",
+        "C": "Quy định về bảo vệ dữ liệu cá nhân, có nhiều điểm tương đồng về tinh thần với GDPR",
+        "D": "Quy định về bảo mật dữ liệu thẻ thanh toán"
+      },
+      "answer": "C",
+      "explanation": "Nghị định 13/2023/NĐ-CP của Chính phủ Việt Nam (có hiệu lực từ 01/07/2023) quy định toàn diện về bảo vệ dữ liệu cá nhân, phân loại dữ liệu, quyền của chủ thể dữ liệu và nghĩa vụ của bên xử lý dữ liệu, mang nhiều điểm tương đồng với GDPR."
+    }
+  ]
+}
