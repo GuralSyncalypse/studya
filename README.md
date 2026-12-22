@@ -17,15 +17,25 @@ Chọn điện thoại hoặc máy ảo trong IDE trước khi chạy. Trên Win
 
 ## Chức năng
 
-- Bộ đề An toàn mạng máy tính: 101 câu, 6 bài, có sẵn trong assets/bo_de.json.
-- Chọn bài, 10/20/30 hoặc tất cả câu; bật/tắt đảo thứ tự.
+- Thư viện trống khi cài mới. Chép file JSON vào thiết bị và chọn **Nhập bộ đề JSON**. Các bộ đề không được đóng gói trong app.
+- Chọn bài và 10, 20, 30 hoặc tất cả câu. Có thể đảo câu hỏi và đảo đáp án độc lập. Thứ tự đáp án giữ nguyên trong một lượt.
+- Chọn **Thi thử**, nhập thời gian từ 1 đến 1440 phút rồi bắt đầu. Dùng hai nút mũi tên để bỏ qua hoặc sửa câu. Đồng hồ vẫn tính khi chuyển ứng dụng.
+- Thi thử chỉ chấm và lưu tiến độ khi nộp bài hoặc hết giờ. Câu bỏ trống được tính là sai. Bạn có thể luyện lại các câu sai ở chế độ ôn tập. Chọn **Xem lại toàn bộ bài thi** để đối chiếu từng câu, lựa chọn của bạn, đáp án và lời giải.
 - Chạm toàn bộ thẻ đáp án để chọn, kiểm tra rồi xem giải thích. Đáp án bị khóa sau khi chấm.
 - Tổng kết điểm và làm lại các câu sai của lượt vừa hoàn thành.
 - Lưu câu đã luyện và câu sai trên thiết bị bằng shared_preferences, riêng theo nội dung bộ đề. Trả lời đúng sẽ bỏ câu khỏi danh sách cần ôn.
-- Nhập file JSON qua nút ở góc trên trang chủ. App kiểm tra cấu trúc trước khi thay bộ đề; bộ đề đã nhập được giữ khi mở lại app.
-- Hỏi trước khi rời lượt đang làm. Các câu đã trả lời vẫn lưu; vị trí lượt đang làm không được khôi phục sau khi đóng app.
+- Chạm **Đổi bộ đề** trên trang chủ để mở thư viện, chọn đề hoặc nhập thêm file JSON. App ghi nhớ đề đang dùng, giữ tiến độ riêng và không tạo bản sao khi nhập lại cùng nội dung câu hỏi.
+- Bạn có thể gỡ mọi bộ đề sau khi xác nhận. Tiến độ được giữ nếu nhập lại cùng nội dung.
+- App tự lưu một lượt đang làm cho mỗi bộ đề, gồm thứ tự câu và đáp án, vị trí, lựa chọn, câu đã chấm và cờ phân vân. Bắt đầu lượt mới cần xác nhận nếu có lượt dở.
+- Chạm biểu tượng lá cờ để đánh dấu câu phân vân. Biểu tượng lưới mở danh sách câu hỏi để chuyển nhanh giữa các câu. Khi ôn tập, câu đã chấm vẫn bị khóa.
+- Chọn **Tiếp tục ôn tập** trên trang chủ để trở lại lượt ôn. Khi rời bài thi, chọn **Lưu và thoát** để làm tiếp hoặc **Hủy bài thi** để bỏ lượt. Thời hạn thi không thay đổi.
+- Khi mở lại app, bài thi dở của bộ đề đang dùng tự mở. Nếu đã hết giờ, app chấm ngay các lựa chọn đã lưu. Với bộ đề khác, chọn lại đề và nhấn **Tiếp tục thi thử**.
 
-JSON cùng định dạng với app Python: version: 1, title, questions; mỗi câu có id, chapter, text, options (A–D), answer, explanation. Xem assets/bo_de.json. Để cập nhật đề mặc định, thay asset này rồi build lại app; nếu đã nhập một bộ đề khác, app tiếp tục dùng bộ đề đã nhập.
+Cấu trúc bộ đề JSON gồm version: 1, title, questions; mỗi câu có id, chapter, text, options (A–D), answer, explanation. Xem ví dụ trong `assets/bo_de_02.json` (IoT, 240 câu, 18 nhóm CLO).
+
+Trường `answer` nhận một chữ cái như `"B"` hoặc một danh sách như `["A", "C"]`. Chỉ dùng A–D, không để trống hoặc lặp đáp án. Một bộ đề có thể kết hợp cả hai kiểu câu hỏi.
+
+Với câu có nhiều đáp án đúng, chạm lại một lựa chọn để bỏ chọn. Mỗi câu được tính một điểm khi chọn đủ và không chọn thừa, bất kể thứ tự.
 
 ## Kiểm tra và build
 

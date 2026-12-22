@@ -1,23 +1,230 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../logic/quiz_session.dart';
 import '../study_data.dart';
 import 'colors.dart';
+import 'exam_review.dart';
+import 'question_grid.dart';
 
 class QuizPage extends StatefulWidget {
   final List<Question> questions;
   final Future<void> Function(Question, bool) onAnswer;
-  const QuizPage({super.key, required this.questions, required this.onAnswer});
+  final Duration? examDuration;
+  final QuizSession? restored;
+  final Future<void> Function(QuizSession?)? saveDraft;
+  final Future<void> Function(Map<int, bool>)? onSubmit;
+  const QuizPage({
+    super.key,
+    required this.questions,
+    required this.onAnswer,
+    this.examDuration,
+    this.restored,
+    this.saveDraft,
+    this.onSubmit,
+  }) : assert(examDuration == null || onSubmit != null);
   @override
   State<QuizPage> createState() => _QuizPageState();
 }
 
 class _QuizPageState extends State<QuizPage> {
-  late final session = QuizSession(widget.questions);
+  late final session = widget.restored ?? QuizSession(widget.questions);
   final scroll = ScrollController();
   bool saving = false;
+  Timer? timer;
+  DateTime? get deadline => session.deadline;
+  int initialSeconds = 0;
+  DialogRoute<int>? grid;
+  bool warned = false;
+
+  Future<void> checkpoint({bool clear = false}) async {
+    try {
+      await widget.saveDraft?.call(clear || session.finished ? null : session);
+    } catch (_) {
+      if (mounted && !warned) {
+        warned = true;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Không lưu được lượt đang làm.')),
+        );
+      }
+    }
+  }
+
+  Future<void> showGrid() async {
+    if (saving || session.finished || grid != null) return;
+    if (expired) {
+      tick();
+      return;
+    }
+    final route = DialogRoute<int>(
+      context: context,
+      builder: (_) => QuestionGrid(session: session),
+    );
+    grid = route;
+    final target = await Navigator.of(context).push(route);
+    grid = null;
+    if (mounted && target != null && !session.finished) {
+      move(target - session.index);
+    }
+  }
+
+  int seconds = 0;
+  bool timedOut = false;
+  bool get exam => deadline != null;
+  DialogRoute<bool>? pending;
+  late final AppLifecycleListener lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    lifecycle = AppLifecycleListener(onResume: tick);
+    final duration = widget.examDuration;
+    if (duration != null) session.deadline ??= DateTime.now().add(duration);
+    checkpoint();
+    if (!exam) return;
+    initialSeconds = seconds = max(
+      0,
+      (deadline!.difference(DateTime.now()).inMilliseconds / 1000).ceil(),
+    );
+    if (seconds == 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) tick();
+      });
+      return;
+    }
+    timer = Timer.periodic(const Duration(seconds: 1), (_) => tick());
+  }
+
+  bool get expired => exam && !DateTime.now().isBefore(deadline!);
+
+  void tick() {
+    if (!exam || session.finished) return;
+    final remaining = min(
+      (deadline!.difference(DateTime.now()).inMilliseconds / 1000).ceil(),
+      initialSeconds - (timer?.tick ?? 0),
+    );
+    if (remaining <= 0) {
+      submit(timeout: true);
+    } else if (remaining != seconds) {
+      setState(() => seconds = remaining);
+    }
+  }
+
+  Future<void> submit({bool timeout = false}) async {
+    if (session.finished || !exam) return;
+    timer?.cancel();
+    final board = grid;
+    if (board != null && board.isActive) {
+      Navigator.of(context).removeRoute(board);
+    }
+    final dialog = pending;
+    if (dialog != null && dialog.isActive) {
+      Navigator.of(context).removeRoute(dialog);
+    }
+    final results = session.submitExam();
+    setState(() {
+      timedOut = timeout;
+      saving = true;
+    });
+    try {
+      await widget.onSubmit!(results);
+      await checkpoint(clear: true);
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
+  Future<void> confirmExam({bool discard = false}) async {
+    if (pending != null || session.finished) return;
+    if (expired) return submit(timeout: true);
+    bool keep = false;
+    final route = DialogRoute<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(discard ? 'Thoát bài thi?' : 'Nộp bài thi?'),
+        content: Text(
+          discard
+              ? 'Lưu để làm tiếp hoặc hủy bài thi. Thời gian vẫn chạy khi bạn rời bài.'
+              : 'Đã trả lời ${session.answered}/${session.questions.length} câu. Câu bỏ trống được tính là sai.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Làm tiếp'),
+          ),
+          if (discard && widget.saveDraft != null)
+            TextButton(
+              onPressed: () {
+                keep = true;
+                Navigator.pop(context, true);
+              },
+              child: const Text('Lưu và thoát'),
+            ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(discard ? 'Hủy bài thi' : 'Xác nhận nộp'),
+          ),
+        ],
+      ),
+    );
+    pending = route;
+    final accepted = await Navigator.of(context).push(route);
+    pending = null;
+    if (!mounted || session.finished || accepted != true) return;
+    if (expired) return submit(timeout: true);
+    if (discard) {
+      timer?.cancel();
+      await checkpoint(clear: !keep);
+      if (mounted) Navigator.pop(context);
+    } else {
+      await submit();
+    }
+  }
+
+  void move(int delta) {
+    if (expired) {
+      tick();
+      return;
+    }
+    setState(() => session.goTo(session.index + delta));
+    checkpoint();
+    if (scroll.hasClients) scroll.jumpTo(0);
+  }
+
+  Widget examControls() => SafeArea(
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      child: Row(
+        children: [
+          IconButton.outlined(
+            tooltip: 'Câu trước',
+            onPressed: session.index == 0 ? null : () => move(-1),
+            icon: const Icon(Icons.arrow_back),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: FilledButton(
+              onPressed: () => confirmExam(),
+              child: const Text('Nộp bài'),
+            ),
+          ),
+          const SizedBox(width: 12),
+          IconButton.outlined(
+            tooltip: 'Câu tiếp theo',
+            onPressed: session.isLast ? null : () => move(1),
+            icon: const Icon(Icons.arrow_forward),
+          ),
+        ],
+      ),
+    ),
+  );
+
   @override
   void dispose() {
+    timer?.cancel();
+    lifecycle.dispose();
     scroll.dispose();
     super.dispose();
   }
@@ -27,9 +234,7 @@ class _QuizPageState extends State<QuizPage> {
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('Dừng lượt ôn?'),
-          content: const Text(
-            'Các câu đã trả lời vẫn được lưu. Bạn có thể bắt đầu lượt mới sau.',
-          ),
+          content: const Text('Bạn có thể tiếp tục từ câu này trên trang chủ.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
@@ -44,9 +249,10 @@ class _QuizPageState extends State<QuizPage> {
       ) ??
       false;
   Future<void> advance() async {
-    if (saving || session.selected == null) return;
+    if (saving || !session.hasSelection) return;
     if (!session.checked) {
       final right = session.grade();
+      checkpoint();
       setState(() => saving = true);
       try {
         await widget.onAnswer(session.current, right);
@@ -58,6 +264,7 @@ class _QuizPageState extends State<QuizPage> {
       return;
     }
     setState(session.next);
+    checkpoint();
     if (scroll.hasClients) {
       scroll.jumpTo(0);
     }
@@ -65,9 +272,13 @@ class _QuizPageState extends State<QuizPage> {
 
   @override
   Widget build(BuildContext context) => PopScope(
-    canPop: session.finished,
+    canPop: session.finished && !saving,
     onPopInvokedWithResult: (didPop, result) async {
-      if (didPop) {
+      if (didPop || saving || session.finished) {
+        return;
+      }
+      if (exam) {
+        await confirmExam(discard: true);
         return;
       }
       final exit = await confirmExit();
@@ -77,8 +288,28 @@ class _QuizPageState extends State<QuizPage> {
     },
     child: Scaffold(
       appBar: AppBar(
-        title: Text(session.finished ? 'Kết quả lượt ôn' : 'Đang ôn tập'),
+        title: Text(
+          exam
+              ? (session.finished ? 'Kết quả thi thử' : 'Thi thử')
+              : session.finished
+              ? 'Kết quả lượt ôn'
+              : 'Đang ôn tập',
+        ),
         actions: [
+          if (exam && !session.finished)
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: Text(
+                  '${(seconds ~/ 60).toString().padLeft(2, '0')}:${(seconds % 60).toString().padLeft(2, '0')}',
+                  style: TextStyle(
+                    color: seconds <= 60 ? Colors.red : teal,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
+                ),
+              ),
+            ),
           if (!session.finished)
             Padding(
               padding: const EdgeInsets.only(right: 20),
@@ -101,19 +332,19 @@ class _QuizPageState extends State<QuizPage> {
       ),
       bottomNavigationBar: session.finished
           ? null
+          : exam
+          ? examControls()
           : SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
                 child: FilledButton(
-                  onPressed: session.selected == null || saving
-                      ? null
-                      : advance,
+                  onPressed: !session.hasSelection || saving ? null : advance,
                   child: Text(
                     saving
                         ? 'Đang lưu…'
                         : !session.checked
                         ? 'Kiểm tra đáp án'
-                        : session.isLast
+                        : session.allGraded
                         ? 'Xem kết quả'
                         : 'Câu tiếp theo →',
                   ),
@@ -130,14 +361,56 @@ class _QuizPageState extends State<QuizPage> {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(8),
-          child: LinearProgressIndicator(value: session.progress, minHeight: 6),
+          child: LinearProgressIndicator(
+            value: exam
+                ? session.answered / session.questions.length
+                : session.progress,
+            minHeight: 6,
+          ),
         ),
-        const SizedBox(height: 22),
-        Text(
-          q.chapter,
-          style: const TextStyle(color: teal, fontWeight: FontWeight.w700),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                exam
+                    ? '${q.chapter} · Đã làm ${session.answered}/${session.questions.length}'
+                    : q.chapter,
+                style: const TextStyle(
+                  color: teal,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            IconButton(
+              tooltip: session.flagged.contains(session.index)
+                  ? 'Bỏ đánh dấu'
+                  : 'Đánh dấu phân vân',
+              icon: Icon(
+                session.flagged.contains(session.index)
+                    ? Icons.flag
+                    : Icons.outlined_flag,
+                color: session.flagged.contains(session.index)
+                    ? Colors.deepOrange
+                    : ink,
+              ),
+              onPressed: () {
+                if (expired) {
+                  tick();
+                  return;
+                }
+                setState(session.toggleFlag);
+                checkpoint();
+              },
+            ),
+            IconButton(
+              tooltip: 'Danh sách câu hỏi',
+              onPressed: saving ? null : showGrid,
+              icon: const Icon(Icons.grid_view_rounded),
+            ),
+          ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 6),
         Text(
           q.text,
           style: const TextStyle(
@@ -148,6 +421,13 @@ class _QuizPageState extends State<QuizPage> {
           ),
         ),
         const SizedBox(height: 24),
+        if (q.multiple) ...[
+          const Text(
+            'Chọn tất cả đáp án đúng',
+            style: TextStyle(color: teal, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 12),
+        ],
         ...['A', 'B', 'C', 'D'].map((key) => option(q, key)),
         if (session.checked)
           Container(
@@ -160,14 +440,19 @@ class _QuizPageState extends State<QuizPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  session.selected == q.answer
+                  session.isCorrect
                       ? 'Chính xác! Bạn làm tốt lắm.'
-                      : 'Chưa đúng · Đáp án ${q.answer}',
+                      : 'Chưa đúng · Đáp án ${q.answers.join(', ')}',
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
+                if (q.multiple &&
+                    q.answers.any((key) => !session.isSelected(key)))
+                  Text(
+                    'Bỏ sót: ${q.answers.where((key) => !session.isSelected(key)).join(', ')}',
+                  ),
                 const SizedBox(height: 10),
                 Text(
                   q.explanation.isEmpty
@@ -183,39 +468,45 @@ class _QuizPageState extends State<QuizPage> {
   }
 
   Widget option(Question q, String key) {
-    final right = session.checked && key == q.answer;
-    final wrong = session.checked && key == session.selected && !right;
+    final selected = session.isSelected(key);
+    final right = session.checked && q.answers.contains(key);
+    final missed = q.multiple && right && !selected;
+    final wrong = session.checked && selected && !right;
     final color = right
         ? teal
         : wrong
         ? const Color(0xFFBD3838)
-        : session.selected == key
+        : selected
         ? teal
         : const Color(0xFFDDE4E1);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Semantics(
-        selected: session.selected == key,
+        selected: selected,
         child: Material(
           color: right
               ? const Color(0xFFE1F3EB)
               : wrong
               ? const Color(0xFFFFECEA)
-              : session.selected == key
+              : selected
               ? const Color(0xFFEDF8F4)
               : Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
-            side: BorderSide(
-              color: color,
-              width: session.selected == key || right ? 2 : 1,
-            ),
+            side: BorderSide(color: color, width: selected || right ? 2 : 1),
           ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: session.checked
                 ? null
-                : () => setState(() => session.select(key)),
+                : () {
+                    if (expired) {
+                      tick();
+                      return;
+                    }
+                    setState(() => session.select(key));
+                    checkpoint();
+                  },
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
@@ -223,7 +514,7 @@ class _QuizPageState extends State<QuizPage> {
                 children: [
                   CircleAvatar(
                     radius: 15,
-                    backgroundColor: session.selected == key || right
+                    backgroundColor: selected || right
                         ? color
                         : const Color(0xFFF0F3F2),
                     child: Text(
@@ -231,9 +522,7 @@ class _QuizPageState extends State<QuizPage> {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: session.selected == key || right
-                            ? Colors.white
-                            : ink,
+                        color: selected || right ? Colors.white : ink,
                       ),
                     ),
                   ),
@@ -244,7 +533,20 @@ class _QuizPageState extends State<QuizPage> {
                       style: const TextStyle(fontSize: 16, height: 1.5),
                     ),
                   ),
-                  if (right || wrong)
+                  if (missed)
+                    const Icon(
+                      Icons.error_outline,
+                      color: teal,
+                      semanticLabel: 'Đáp án đúng bị bỏ sót',
+                    )
+                  else if (q.multiple && !session.checked)
+                    Icon(
+                      selected
+                          ? Icons.check_box
+                          : Icons.check_box_outline_blank,
+                      color: selected ? teal : Colors.black45,
+                    )
+                  else if (right || wrong)
                     Padding(
                       padding: const EdgeInsets.only(left: 6),
                       child: Icon(
@@ -262,6 +564,12 @@ class _QuizPageState extends State<QuizPage> {
     );
   }
 
+  String _responseLabel(Question q) {
+    final choices = session.responseAt(session.questions.indexOf(q)).toList()
+      ..sort();
+    return choices.isEmpty ? 'Bỏ trống' : choices.join(', ');
+  }
+
   Widget results() => ListView(
     padding: const EdgeInsets.all(24),
     children: [
@@ -272,10 +580,12 @@ class _QuizPageState extends State<QuizPage> {
         child: Icon(Icons.emoji_events_outlined, size: 48, color: teal),
       ),
       const SizedBox(height: 24),
-      const Text(
-        'Thêm một bước tiến!',
+      Text(
+        exam
+            ? (timedOut ? 'Hết giờ · Đã tự nộp bài' : 'Đã nộp bài')
+            : 'Thêm một bước tiến!',
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
       ),
       const SizedBox(height: 12),
       Text(
@@ -292,15 +602,39 @@ class _QuizPageState extends State<QuizPage> {
         textAlign: TextAlign.center,
       ),
       const SizedBox(height: 28),
+      if (exam)
+        Text(
+          'Bỏ trống: ${session.questions.length - session.answered} câu',
+          textAlign: TextAlign.center,
+        ),
+      if (exam) ...[
+        const SizedBox(height: 12),
+        FilledButton.tonalIcon(
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => ExamReview(session: session),
+            ),
+          ),
+          icon: const Icon(Icons.fact_check_outlined),
+          label: const Text('Xem lại toàn bộ bài thi'),
+        ),
+        const SizedBox(height: 12),
+      ],
       if (session.missed.isNotEmpty)
         FilledButton.icon(
-          onPressed: () => setState(session.retryMistakes),
+          onPressed: saving
+              ? null
+              : () => setState(() {
+                  session.retryMistakes();
+                  checkpoint();
+                }),
           icon: const Icon(Icons.replay),
           label: const Text('Luyện lại câu sai'),
         ),
       const SizedBox(height: 12),
       OutlinedButton(
-        onPressed: () => Navigator.pop(context),
+        onPressed: saving ? null : () => Navigator.pop(context),
         child: const Padding(
           padding: EdgeInsets.all(14),
           child: Text('Về trang chủ'),
@@ -312,7 +646,13 @@ class _QuizPageState extends State<QuizPage> {
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.bookmark_outline, color: Color(0xFFC47425)),
           title: Text(q.text, maxLines: 2, overflow: TextOverflow.ellipsis),
-          subtitle: Text('Đáp án ${q.answer} · ${q.options[q.answer]}'),
+          subtitle: Text(
+            [
+              if (exam) 'Bạn chọn: ${_responseLabel(q)}',
+              ...q.answers.map((key) => 'Đáp án $key · ${q.options[key]}'),
+              if (exam && q.explanation.isNotEmpty) q.explanation,
+            ].join('\n'),
+          ),
         ),
       ),
     ],

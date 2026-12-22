@@ -1,29 +1,54 @@
-import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../study_data.dart';
 
 class StudyRepository {
-  Future<QuestionBank> loadBank() async {
+  const StudyRepository();
+
+  Future<String?> loadDraft(String key) async =>
+      (await SharedPreferences.getInstance()).getString('$key.draft.v1');
+
+  Future<void> saveDraft(String key, String? data) async {
     final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getString('bank');
-    if (saved != null) {
-      try {
-        return QuestionBank.parse(saved);
-      } on FormatException {
-        // Fall back to the bundled bank if the saved JSON is invalid.
-      }
-    }
-    return QuestionBank.parse(await rootBundle.loadString('assets/bo_de.json'));
+    final name = '$key.draft.v1';
+    final ok = data == null
+        ? await prefs.remove(name)
+        : await prefs.setString(name, data);
+    if (!ok) throw StateError('Không lưu được lượt làm bài.');
   }
 
-  Future<QuestionBank> importBank(String source) async {
-    final bank = QuestionBank.parse(source);
+  Future<({List<QuestionBank> banks, QuestionBank? active})>
+  loadLibrary() async {
     final prefs = await SharedPreferences.getInstance();
-    if (!await prefs.setString('bank', bank.source)) {
-      throw StateError('Không lưu được bộ đề.');
+    final banks = <String, QuestionBank>{};
+    // The first entry stores the selection, followed by imported JSON sources.
+    final saved = prefs.getStringList('library.v1');
+    final legacy = prefs.getString('bank');
+    final sources = saved?.skip(1) ?? [?legacy];
+    for (final source in sources) {
+      try {
+        final bank = QuestionBank.parse(source);
+        banks.putIfAbsent(bank.key, () => bank);
+      } on FormatException {
+        // Keep other banks accessible if one entry is damaged.
+      }
     }
-    return bank;
+    final active = banks[saved?.firstOrNull] ?? banks.values.firstOrNull;
+    return (banks: banks.values.toList(), active: active);
+  }
+
+  Future<void> saveLibrary(
+    List<QuestionBank> banks,
+    QuestionBank? active,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!await prefs.setStringList('library.v1', [
+      active?.key ?? '',
+      for (final bank in banks) bank.source,
+    ])) {
+      throw StateError('Không lưu được thư viện.');
+    }
+    if (prefs.containsKey('bank')) await prefs.remove('bank');
   }
 
   Future<({Set<int> wrong, Set<int> seen})> loadProgress(String key) async {

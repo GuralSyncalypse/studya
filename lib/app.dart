@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'data/study_repository.dart';
 import 'ui/colors.dart';
 import 'ui/home_page.dart';
 
 class StudyApp extends StatelessWidget {
-  const StudyApp({super.key});
+  const StudyApp({super.key, this.repository = const StudyRepository()});
+  final StudyRepository repository;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Studya',
@@ -26,6 +28,6 @@ class StudyApp extends StatelessWidget {
         ),
       ),
     ),
-    home: const HomePage(),
+    home: HomePage(repository: repository),
   );
 }

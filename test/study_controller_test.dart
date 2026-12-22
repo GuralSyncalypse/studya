@@ -9,7 +9,7 @@ import 'package:studya/study_data.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final source = File('assets/bo_de.json').readAsStringSync();
+  final source = File('assets/bo_de_02.json').readAsStringSync();
   final bank = QuestionBank.parse(source);
   final first = bank.questions.first;
   late StudyController study;
@@ -23,6 +23,34 @@ void main() {
     study = StudyController(StudyRepository());
     await study.initialize();
   });
+
+  test(
+    'Shuffling preserves correct option texts, bank identity and progress',
+    () async {
+      study
+        ..shuffle = false
+        ..shuffleAnswers = true
+        ..count = 0;
+      final mixed = study.start(false);
+      for (final (i, q) in mixed.indexed) {
+        final original = bank.questions[i];
+        expect(q.id, original.id);
+        expect(q.options.values, unorderedEquals(original.options.values));
+        expect(
+          q.answers.map((k) => q.options[k]),
+          unorderedEquals(original.answers.map((k) => original.options[k])),
+        );
+      }
+      final multi = mixed.firstWhere((q) => q.id == 67);
+      expect(multi.explanation, contains('Đề gốc → lượt này'));
+      expect(mixed.first.options, isNot(first.options));
+      expect(study.bank!.questions.first.options, first.options);
+      await study.recordResults({first.id: true, mixed.last.id: false});
+      await study.initialize();
+      expect(study.wrong, {mixed.last.id});
+      expect(study.seen, {first.id, mixed.last.id});
+    },
+  );
 
   test(
     'Chapter, mistake and count filters preserve bank order without shuffle',
@@ -48,14 +76,47 @@ void main() {
     expect(study.seen, isEmpty);
     expect(study.wrong, isEmpty);
     await study.recordAnswer(study.bank!.questions.first, false);
-    await study.importBank(source);
+    await study.selectBank(study.banks.first);
     await study.recordAnswer(first, true);
     await study.initialize();
     expect(study.wrong, isEmpty);
     expect(study.seen, {first.id});
-    await study.importBank(jsonEncode(other));
+    await study.selectBank(study.banks.last);
     expect(study.wrong, {first.id});
   });
+
+  test(
+    'Legacy bank survives switching, restart, duplicate import and removal',
+    () async {
+      final data = jsonDecode(source);
+      data['title'] = 'Đề thứ hai';
+      data['questions'][0]['text'] = 'Câu hỏi mới?';
+      final other = jsonEncode(data);
+      SharedPreferences.setMockInitialValues({'bank': other});
+      await study.initialize();
+      expect(study.bank!.title, 'Đề thứ hai');
+      await study.recordAnswer(study.bank!.questions.first, false);
+      study.chapter = first.chapter;
+      await study.importBank(source);
+      expect(study.chapter, isNull);
+      await study.initialize();
+      expect(study.bank!.key, bank.key);
+      expect(study.banks, hasLength(2));
+      await study.importBank(other);
+      await study.initialize();
+      expect(study.banks, hasLength(2));
+      expect(study.bank!.title, 'Đề thứ hai');
+      await study.removeBank(study.bank!);
+      await study.initialize();
+      expect(study.banks.single.key, bank.key);
+      await study.removeBank(study.bank!);
+      await study.initialize();
+      expect(study.bank, isNull);
+      expect(study.banks, isEmpty);
+      await study.importBank(other);
+      expect(study.wrong, {first.id});
+    },
+  );
 
   test('Invalid import preserves saved bank and progress', () async {
     await expectLater(study.importBank('{'), throwsFormatException);
@@ -63,9 +124,9 @@ void main() {
     expect(study.wrong, {first.id});
   });
 
-  test('Invalid saved JSON falls back to bundled bank', () async {
+  test('Invalid saved JSON leaves library empty', () async {
     SharedPreferences.setMockInitialValues({'bank': '{'});
     await study.initialize();
-    expect(study.bank!.key, bank.key);
+    expect(study.bank, isNull);
   });
 }

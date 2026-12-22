@@ -1,0 +1,198 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:studya/app.dart';
+import 'package:studya/data/study_repository.dart';
+import 'package:studya/logic/quiz_session.dart';
+import 'package:studya/logic/study_controller.dart';
+import 'package:studya/study_data.dart';
+import 'package:studya/ui/quiz_page.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const repo = StudyRepository();
+  final bank = QuestionBank.parse(
+    jsonEncode({
+      'version': 1,
+      'title': 'Đề mẫu',
+      'questions': [
+        for (var i = 1; i <= 3; i++)
+          {
+            'id': i,
+            'chapter': 'Bài 1',
+            'text': 'Đề bài $i',
+            'options': {'A': 'Một', 'B': 'Hai', 'C': 'Ba', 'D': 'Bốn'},
+            'answer': i == 2 ? ['A', 'C'] : 'B',
+            'explanation': 'Lời giải $i',
+          },
+      ],
+    }),
+  );
+  setUp(() => SharedPreferences.setMockInitialValues({'bank': bank.source}));
+  Future<void> tap(WidgetTester t, Finder f) async {
+    await t.ensureVisible(f);
+    await t.tap(f);
+    await t.pumpAndSettle();
+  }
+
+  test('Restore out-of-order practice and grade once per question', () async {
+    final controller = StudyController(repo);
+    await controller.initialize();
+    final quiz = QuizSession([
+      bank.questions[1].reordered('CADB'),
+      bank.questions.last,
+      bank.questions.first,
+    ]);
+    quiz
+      ..goTo(2)
+      ..select('B')
+      ..grade()
+      ..toggleFlag()
+      ..next();
+    expect(quiz.index, 0);
+    quiz
+      ..select('A')
+      ..select('B')
+      ..grade();
+    await controller.saveDraft(quiz);
+    final fresh = StudyController(repo);
+    await fresh.initialize();
+    final restored = fresh.draft!;
+    expect(restored.questions.map((q) => q.id), [2, 3, 1]);
+    expect(restored.current.options, quiz.current.options);
+    expect(restored.flagged, {2});
+    expect(restored.correct, 2);
+    expect(restored.grade, throwsStateError);
+    restored
+      ..goTo(2)
+      ..next();
+    expect(restored.index, 1);
+    restored
+      ..select('C')
+      ..grade()
+      ..next();
+    expect(restored.finished, isTrue);
+    expect(restored.missed.single.id, 3);
+    restored.retryMistakes();
+    expect(restored.flagged, isEmpty);
+    expect(restored.checked, isFalse);
+    expect(restored.answered, 0);
+  });
+
+  test('Broken drafts do not prevent loading the bank and clearing wins over pending writes', () async {
+    await repo.saveDraft(bank.key, '{"items":[[]]}');
+    final study = StudyController(repo);
+    await study.initialize();
+    expect(study.draft, isNull);
+    expect(study.bank!.key, bank.key);
+    final quiz = QuizSession(bank.questions);
+    await Future.wait([study.saveDraft(quiz), study.saveDraft(null)]);
+    expect(await repo.loadDraft(bank.key), isNull);
+  });
+
+  testWidgets('Practice keeps selection and flag after widget restart', (
+    t,
+  ) async {
+    final quiz = QuizSession(bank.questions);
+    await repo.saveDraft(bank.key, quiz.encode());
+    await t.pumpWidget(const StudyApp());
+    await t.pumpAndSettle();
+    await tap(t, find.text('Tiếp tục ôn tập'));
+    await tap(t, find.byTooltip('Danh sách câu hỏi'));
+    await tap(t, find.text('2'));
+    await tap(t, find.byTooltip('Đánh dấu phân vân'));
+    await tap(t, find.text('A'));
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(const StudyApp());
+    await t.pumpAndSettle();
+    await tap(t, find.text('Tiếp tục ôn tập'));
+    expect(find.text('Đề bài 2'), findsOneWidget);
+    expect(find.byTooltip('Bỏ đánh dấu'), findsOneWidget);
+    expect(find.byIcon(Icons.check_box), findsOneWidget);
+    await tap(t, find.byTooltip('Bỏ đánh dấu'));
+    expect(find.byTooltip('Đánh dấu phân vân'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Restart restores the original exam deadline and timeout closes the grid',
+    (t) async {
+      final quiz = QuizSession(
+        bank.questions,
+        deadline: DateTime.now().add(const Duration(seconds: 45)),
+      );
+      quiz
+        ..select('B')
+        ..goTo(1)
+        ..toggleFlag()
+        ..select('C');
+      await repo.saveDraft(bank.key, quiz.encode());
+      await t.pumpWidget(const StudyApp());
+      await t.pumpAndSettle();
+      expect(find.text('Đề bài 2'), findsOneWidget);
+      expect(find.textContaining('00:4'), findsOneWidget);
+      expect(find.byTooltip('Bỏ đánh dấu'), findsOneWidget);
+      await tap(t, find.byTooltip('Danh sách câu hỏi'));
+      expect(find.textContaining('Phân vân 1'), findsOneWidget);
+      await t.pump(const Duration(seconds: 46));
+      await t.pumpAndSettle();
+      expect(find.text('Hết giờ · Đã tự nộp bài'), findsOneWidget);
+      expect(find.text('1/3'), findsOneWidget);
+      expect(await repo.loadDraft(bank.key), isNull);
+      expect((await repo.loadProgress(bank.key)).wrong, {2, 3});
+      await tap(t, find.text('Xem lại toàn bộ bài thi'));
+      expect(find.text('Câu 1 · Đúng'), findsOneWidget);
+      expect(find.text('Lời giải 1'), findsOneWidget);
+      await t.scrollUntilVisible(find.text('Lời giải 3'), 200);
+      expect(find.text('Câu 3 · Bỏ trống'), findsOneWidget);
+      expect(find.text('Câu 2 · Sai'), findsOneWidget);
+      expect(find.text('Đáp án đúng: A, C'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Save and exit, resume, then discard without grading', (t) async {
+    final quiz = QuizSession(
+      bank.questions,
+      deadline: DateTime.now().add(const Duration(minutes: 5)),
+    );
+    await repo.saveDraft(bank.key, quiz.encode());
+    await t.pumpWidget(const StudyApp());
+    await t.pumpAndSettle();
+    await tap(t, find.text('B'));
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    await tap(t, find.text('Lưu và thoát'));
+    final saved = QuizSession.restore(bank, (await repo.loadDraft(bank.key))!)!;
+    expect(
+      saved.deadline!.millisecondsSinceEpoch,
+      quiz.deadline!.millisecondsSinceEpoch,
+    );
+    expect(saved.responseAt(0), {'B'});
+    await tap(t, find.text('Tiếp tục thi thử'));
+    expect(find.textContaining('Đã làm 1/3'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    await tap(t, find.text('Hủy bài thi'));
+    expect(await repo.loadDraft(bank.key), isNull);
+    expect((await repo.loadProgress(bank.key)).seen, isEmpty);
+    expect(find.text('Tiếp tục thi thử'), findsNothing);
+  });
+
+  testWidgets('Expired exam immediately submits without granting more time', (
+    t,
+  ) async {
+    final quiz = QuizSession(
+      bank.questions,
+      deadline: DateTime.now().subtract(const Duration(minutes: 1)),
+    );
+    quiz.select('B');
+    await repo.saveDraft(bank.key, quiz.encode());
+    await t.pumpWidget(const StudyApp());
+    await t.pumpAndSettle();
+    expect(find.byType(QuizPage), findsOneWidget);
+    expect(find.text('Hết giờ · Đã tự nộp bài'), findsOneWidget);
+    expect(find.text('1/3'), findsOneWidget);
+    expect(await repo.loadDraft(bank.key), isNull);
+  });
+}
