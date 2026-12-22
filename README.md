@@ -37,6 +37,10 @@ Trường `answer` nhận một chữ cái như `"B"` hoặc một danh sách nh
 
 Với câu có nhiều đáp án đúng, chạm lại một lựa chọn để bỏ chọn. Mỗi câu được tính một điểm khi chọn đủ và không chọn thừa, bất kể thứ tự.
 
+## Hướng phát triển
+
+Xem [lộ trình Studya](docs/roadmap.md) để theo dõi các tính năng đã hoàn thành, đề xuất P1 và P2 cùng danh sách kiểm tra trước khi phát hành.
+
 ## Kiểm tra và build
 
 ```powershell
