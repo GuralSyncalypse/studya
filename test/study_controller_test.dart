@@ -42,7 +42,7 @@ void main() {
         );
       }
       final multi = mixed.firstWhere((q) => q.id == 67);
-      expect(multi.explanation, contains('Đề gốc → lượt này'));
+      expect(multi.explanation, contains('Original → current order'));
       expect(mixed.first.options, isNot(first.options));
       expect(study.bank!.questions.first.options, first.options);
       await study.recordResults({first.id: true, mixed.last.id: false});
@@ -89,12 +89,12 @@ void main() {
     'Legacy bank survives switching, restart, duplicate import and removal',
     () async {
       final data = jsonDecode(source);
-      data['title'] = 'Đề thứ hai';
-      data['questions'][0]['text'] = 'Câu hỏi mới?';
+      data['title'] = 'Second bank';
+      data['questions'][0]['text'] = 'New question?';
       final other = jsonEncode(data);
       SharedPreferences.setMockInitialValues({'bank': other});
       await study.initialize();
-      expect(study.bank!.title, 'Đề thứ hai');
+      expect(study.bank!.title, 'Second bank');
       await study.recordAnswer(study.bank!.questions.first, false);
       study.chapter = first.chapter;
       await study.importBank(source);
@@ -105,7 +105,7 @@ void main() {
       await study.importBank(other);
       await study.initialize();
       expect(study.banks, hasLength(2));
-      expect(study.bank!.title, 'Đề thứ hai');
+      expect(study.bank!.title, 'Second bank');
       await study.removeBank(study.bank!);
       await study.initialize();
       expect(study.banks.single.key, bank.key);

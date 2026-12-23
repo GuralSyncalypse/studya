@@ -16,16 +16,16 @@ void main() {
   final bank = QuestionBank.parse(
     jsonEncode({
       'version': 1,
-      'title': 'Đề mẫu',
+      'title': 'Sample bank',
       'questions': [
         for (var i = 1; i <= 3; i++)
           {
             'id': i,
-            'chapter': 'Bài 1',
-            'text': 'Đề bài $i',
-            'options': {'A': 'Một', 'B': 'Hai', 'C': 'Ba', 'D': 'Bốn'},
+            'chapter': 'Chapter 1',
+            'text': 'Prompt $i',
+            'options': {'A': 'One', 'B': 'Two', 'C': 'Three', 'D': 'Four'},
             'answer': i == 2 ? ['A', 'C'] : 'B',
-            'explanation': 'Lời giải $i',
+            'explanation': 'Explanation $i',
           },
       ],
     }),
@@ -99,20 +99,20 @@ void main() {
     await repo.saveDraft(bank.key, quiz.encode());
     await t.pumpWidget(const StudyApp());
     await t.pumpAndSettle();
-    await tap(t, find.text('Tiếp tục ôn tập'));
-    await tap(t, find.byTooltip('Danh sách câu hỏi'));
+    await tap(t, find.text('Resume practice'));
+    await tap(t, find.byTooltip('Question navigator'));
     await tap(t, find.text('2'));
-    await tap(t, find.byTooltip('Đánh dấu phân vân'));
+    await tap(t, find.byTooltip('Flag for review'));
     await tap(t, find.text('A'));
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(const StudyApp());
     await t.pumpAndSettle();
-    await tap(t, find.text('Tiếp tục ôn tập'));
-    expect(find.text('Đề bài 2'), findsOneWidget);
-    expect(find.byTooltip('Bỏ đánh dấu'), findsOneWidget);
+    await tap(t, find.text('Resume practice'));
+    expect(find.text('Prompt 2'), findsOneWidget);
+    expect(find.byTooltip('Remove flag'), findsOneWidget);
     expect(find.byIcon(Icons.check_box), findsOneWidget);
-    await tap(t, find.byTooltip('Bỏ đánh dấu'));
-    expect(find.byTooltip('Đánh dấu phân vân'), findsOneWidget);
+    await tap(t, find.byTooltip('Remove flag'));
+    expect(find.byTooltip('Flag for review'), findsOneWidget);
   });
 
   testWidgets(
@@ -130,24 +130,24 @@ void main() {
       await repo.saveDraft(bank.key, quiz.encode());
       await t.pumpWidget(const StudyApp());
       await t.pumpAndSettle();
-      expect(find.text('Đề bài 2'), findsOneWidget);
+      expect(find.text('Prompt 2'), findsOneWidget);
       expect(find.textContaining('00:4'), findsOneWidget);
-      expect(find.byTooltip('Bỏ đánh dấu'), findsOneWidget);
-      await tap(t, find.byTooltip('Danh sách câu hỏi'));
-      expect(find.textContaining('Phân vân 1'), findsOneWidget);
+      expect(find.byTooltip('Remove flag'), findsOneWidget);
+      await tap(t, find.byTooltip('Question navigator'));
+      expect(find.textContaining('Flagged 1'), findsOneWidget);
       await t.pump(const Duration(seconds: 46));
       await t.pumpAndSettle();
-      expect(find.text('Hết giờ · Đã tự nộp bài'), findsOneWidget);
+      expect(find.text('Time is up · Exam submitted'), findsOneWidget);
       expect(find.text('1/3'), findsOneWidget);
       expect(await repo.loadDraft(bank.key), isNull);
       expect((await repo.loadProgress(bank.key)).wrong, {2, 3});
-      await tap(t, find.text('Xem lại toàn bộ bài thi'));
-      expect(find.text('Câu 1 · Đúng'), findsOneWidget);
-      expect(find.text('Lời giải 1'), findsOneWidget);
-      await t.scrollUntilVisible(find.text('Lời giải 3'), 200);
-      expect(find.text('Câu 3 · Bỏ trống'), findsOneWidget);
-      expect(find.text('Câu 2 · Sai'), findsOneWidget);
-      expect(find.text('Đáp án đúng: A, C'), findsOneWidget);
+      await tap(t, find.text('Review all questions'));
+      expect(find.text('Question 1 · Correct'), findsOneWidget);
+      expect(find.text('Explanation 1'), findsOneWidget);
+      await t.scrollUntilVisible(find.text('Explanation 3'), 200);
+      expect(find.text('Question 3 · Unanswered'), findsOneWidget);
+      expect(find.text('Question 2 · Incorrect'), findsOneWidget);
+      expect(find.text('Correct answers: A, C'), findsOneWidget);
     },
   );
 
@@ -162,21 +162,21 @@ void main() {
     await tap(t, find.text('B'));
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
-    await tap(t, find.text('Lưu và thoát'));
+    await tap(t, find.text('Save and exit'));
     final saved = QuizSession.restore(bank, (await repo.loadDraft(bank.key))!)!;
     expect(
       saved.deadline!.millisecondsSinceEpoch,
       quiz.deadline!.millisecondsSinceEpoch,
     );
     expect(saved.responseAt(0), {'B'});
-    await tap(t, find.text('Tiếp tục thi thử'));
-    expect(find.textContaining('Đã làm 1/3'), findsOneWidget);
+    await tap(t, find.text('Resume exam'));
+    expect(find.textContaining('Answered 1/3'), findsOneWidget);
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
-    await tap(t, find.text('Hủy bài thi'));
+    await tap(t, find.text('Discard exam'));
     expect(await repo.loadDraft(bank.key), isNull);
     expect((await repo.loadProgress(bank.key)).seen, isEmpty);
-    expect(find.text('Tiếp tục thi thử'), findsNothing);
+    expect(find.text('Resume exam'), findsNothing);
   });
 
   testWidgets('Expired exam immediately submits without granting more time', (
@@ -191,7 +191,7 @@ void main() {
     await t.pumpWidget(const StudyApp());
     await t.pumpAndSettle();
     expect(find.byType(QuizPage), findsOneWidget);
-    expect(find.text('Hết giờ · Đã tự nộp bài'), findsOneWidget);
+    expect(find.text('Time is up · Exam submitted'), findsOneWidget);
     expect(find.text('1/3'), findsOneWidget);
     expect(await repo.loadDraft(bank.key), isNull);
   });

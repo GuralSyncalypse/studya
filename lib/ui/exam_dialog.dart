@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'labels.dart';
+
 class ExamDialog extends StatefulWidget {
   const ExamDialog({super.key, required this.count});
   final int count;
@@ -20,7 +22,7 @@ class _ExamDialogState extends State<ExamDialog> {
   void start() {
     final minutes = int.tryParse(input.text);
     if (minutes == null || minutes < 1 || minutes > 1440) {
-      setState(() => error = 'Nhập từ 1 đến 1440 phút');
+      setState(() => error = 'Enter 1 to 1,440 minutes');
       return;
     }
     Navigator.pop(context, Duration(minutes: minutes));
@@ -29,12 +31,12 @@ class _ExamDialogState extends State<ExamDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     scrollable: true,
-    title: Text('Thi thử · ${widget.count} câu'),
+    title: Text('Mock exam · ${questionCountLabel(widget.count)}'),
     content: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         const Text(
-          'Bạn có thể quay lại sửa đáp án trước khi nộp. Hết giờ, bài tự nộp và câu bỏ trống tính là sai.',
+          'You can change your answers before submitting. The exam submits automatically when time runs out. Unanswered questions count as incorrect.',
         ),
         const SizedBox(height: 20),
         TextField(
@@ -47,7 +49,7 @@ class _ExamDialogState extends State<ExamDialog> {
           ),
           onSubmitted: (_) => start(),
           decoration: InputDecoration(
-            labelText: 'Thời gian (phút)',
+            labelText: 'Time limit (minutes)',
             border: const OutlineInputBorder(),
             errorText: error,
           ),
@@ -57,9 +59,9 @@ class _ExamDialogState extends State<ExamDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Hủy'),
+        child: const Text('Cancel'),
       ),
-      FilledButton(onPressed: start, child: const Text('Bắt đầu thi')),
+      FilledButton(onPressed: start, child: const Text('Start exam')),
     ],
   );
 }

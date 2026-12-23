@@ -21,7 +21,7 @@ class QuestionGrid extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Danh sách câu hỏi',
+                    'Question navigator',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
@@ -29,21 +29,21 @@ class QuestionGrid extends StatelessWidget {
               ],
             ),
             Text(
-              'Đã làm ${session.answered}/${session.questions.length} · Phân vân ${session.flagged.length}',
+              'Answered ${session.answered}/${session.questions.length} · Flagged ${session.flagged.length}',
             ),
             const SizedBox(height: 12),
             const Wrap(
               spacing: 12,
               runSpacing: 6,
               children: [
-                _Legend(Icons.check_circle, teal, 'Đã làm'),
+                _Legend(Icons.check_circle, teal, 'Answered'),
                 _Legend(
                   Icons.radio_button_unchecked,
                   Colors.blueGrey,
-                  'Chưa làm',
+                  'Unanswered',
                 ),
-                _Legend(Icons.flag, Colors.deepOrange, 'Phân vân'),
-                _Legend(Icons.crop_square, Colors.blue, 'Đang xem'),
+                _Legend(Icons.flag, Colors.deepOrange, 'Flagged'),
+                _Legend(Icons.crop_square, Colors.blue, 'Current'),
               ],
             ),
             const SizedBox(height: 16),
@@ -63,7 +63,7 @@ class QuestionGrid extends StatelessWidget {
                   return Semantics(
                     selected: current,
                     label:
-                        'Câu ${i + 1}, ${done ? "đã làm" : "chưa làm"}${flag ? ", phân vân" : ""}',
+                        'Question ${i + 1}, ${done ? "answered" : "unanswered"}${flag ? ", flagged" : ""}',
                     child: Material(
                       color: done
                           ? const Color(0xFFD8F3E9)

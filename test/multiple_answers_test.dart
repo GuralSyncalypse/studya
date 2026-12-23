@@ -9,15 +9,15 @@ import 'package:studya/ui/quiz_page.dart';
 QuestionBank parse(Object? answer) => QuestionBank.parse(
   jsonEncode({
     'version': 1,
-    'title': 'Số học',
+    'title': 'Arithmetic',
     'questions': [
       {
         'id': 1,
-        'chapter': 'Bài 1',
-        'text': 'Số nào là số lẻ?',
-        'options': {'A': 'Một', 'B': 'Hai', 'C': 'Ba', 'D': 'Bốn'},
+        'chapter': 'Chapter 1',
+        'text': 'Which numbers are odd?',
+        'options': {'A': 'One', 'B': 'Two', 'C': 'Three', 'D': 'Four'},
         'answer': answer,
-        'explanation': 'Số lẻ không chia hết cho hai.',
+        'explanation': 'Odd numbers are not divisible by two.',
       },
     ],
   }),
@@ -88,29 +88,29 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    expect(find.text('Chọn tất cả đáp án đúng'), findsOneWidget);
+    expect(find.text('Select all correct answers'), findsOneWidget);
     await tap('A');
     await tap('A');
     expect(
       tester
           .widget<FilledButton>(
-            find.widgetWithText(FilledButton, 'Kiểm tra đáp án'),
+            find.widgetWithText(FilledButton, 'Check answer'),
           )
           .onPressed,
       isNull,
     );
     await tap('C');
-    await tap('Kiểm tra đáp án');
-    expect(find.text('Bỏ sót: A'), findsOneWidget);
+    await tap('Check answer');
+    expect(find.text('Missed: A'), findsOneWidget);
     await tap('A');
-    expect(find.text('Bỏ sót: A'), findsOneWidget);
-    await tap('Xem kết quả');
-    expect(find.text('Đáp án A · Một\nĐáp án C · Ba'), findsOneWidget);
-    await tap('Luyện lại câu sai');
+    expect(find.text('Missed: A'), findsOneWidget);
+    await tap('View results');
+    expect(find.text('Answer A · One\nAnswer C · Three'), findsOneWidget);
+    await tap('Retry missed questions');
     expect(find.byIcon(Icons.check_box), findsNothing);
     await tap('C');
     await tap('A');
-    await tap('Kiểm tra đáp án');
+    await tap('Check answer');
     expect(grades, [false, true]);
   });
 }

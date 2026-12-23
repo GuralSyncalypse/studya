@@ -1,5 +1,5 @@
 name: studya
-description: "Ứng dụng ôn trắc nghiệm cá nhân, đọc bộ đề JSON và lưu câu sai offline."
+description: "An offline quiz app for practicing with JSON question banks and reviewing mistakes."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

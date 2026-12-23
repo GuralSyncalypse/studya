@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../logic/quiz_session.dart';
 import '../study_data.dart';
 import 'colors.dart';
+import 'labels.dart';
 import 'exam_review.dart';
 import 'question_grid.dart';
 
@@ -46,7 +47,7 @@ class _QuizPageState extends State<QuizPage> {
       if (mounted && !warned) {
         warned = true;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Không lưu được lượt đang làm.')),
+          const SnackBar(content: Text('Could not save your session.')),
         );
       }
     }
@@ -143,16 +144,16 @@ class _QuizPageState extends State<QuizPage> {
     final route = DialogRoute<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(discard ? 'Thoát bài thi?' : 'Nộp bài thi?'),
+        title: Text(discard ? 'Leave exam?' : 'Submit exam?'),
         content: Text(
           discard
-              ? 'Lưu để làm tiếp hoặc hủy bài thi. Thời gian vẫn chạy khi bạn rời bài.'
-              : 'Đã trả lời ${session.answered}/${session.questions.length} câu. Câu bỏ trống được tính là sai.',
+              ? 'Save your exam to resume later or discard it. The timer keeps running while you are away.'
+              : 'You answered ${session.answered} of ${session.questions.length} questions. Unanswered questions count as incorrect.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Làm tiếp'),
+            child: const Text('Continue'),
           ),
           if (discard && widget.saveDraft != null)
             TextButton(
@@ -160,11 +161,11 @@ class _QuizPageState extends State<QuizPage> {
                 keep = true;
                 Navigator.pop(context, true);
               },
-              child: const Text('Lưu và thoát'),
+              child: const Text('Save and exit'),
             ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(discard ? 'Hủy bài thi' : 'Xác nhận nộp'),
+            child: Text(discard ? 'Discard exam' : 'Confirm submission'),
           ),
         ],
       ),
@@ -199,7 +200,7 @@ class _QuizPageState extends State<QuizPage> {
       child: Row(
         children: [
           IconButton.outlined(
-            tooltip: 'Câu trước',
+            tooltip: 'Previous question',
             onPressed: session.index == 0 ? null : () => move(-1),
             icon: const Icon(Icons.arrow_back),
           ),
@@ -207,12 +208,12 @@ class _QuizPageState extends State<QuizPage> {
           Expanded(
             child: FilledButton(
               onPressed: () => confirmExam(),
-              child: const Text('Nộp bài'),
+              child: const Text('Submit exam'),
             ),
           ),
           const SizedBox(width: 12),
           IconButton.outlined(
-            tooltip: 'Câu tiếp theo',
+            tooltip: 'Next question',
             onPressed: session.isLast ? null : () => move(1),
             icon: const Icon(Icons.arrow_forward),
           ),
@@ -233,16 +234,18 @@ class _QuizPageState extends State<QuizPage> {
       await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Dừng lượt ôn?'),
-          content: const Text('Bạn có thể tiếp tục từ câu này trên trang chủ.'),
+          title: const Text('Pause practice?'),
+          content: const Text(
+            'You can resume from this question on the home screen.',
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Học tiếp'),
+              child: const Text('Keep practicing'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Dừng lượt'),
+              child: const Text('Pause'),
             ),
           ],
         ),
@@ -290,10 +293,10 @@ class _QuizPageState extends State<QuizPage> {
       appBar: AppBar(
         title: Text(
           exam
-              ? (session.finished ? 'Kết quả thi thử' : 'Thi thử')
+              ? (session.finished ? 'Exam results' : 'Mock exam')
               : session.finished
-              ? 'Kết quả lượt ôn'
-              : 'Đang ôn tập',
+              ? 'Practice results'
+              : 'Practice',
         ),
         actions: [
           if (exam && !session.finished)
@@ -341,12 +344,12 @@ class _QuizPageState extends State<QuizPage> {
                   onPressed: !session.hasSelection || saving ? null : advance,
                   child: Text(
                     saving
-                        ? 'Đang lưu…'
+                        ? 'Saving…'
                         : !session.checked
-                        ? 'Kiểm tra đáp án'
+                        ? 'Check answer'
                         : session.allGraded
-                        ? 'Xem kết quả'
-                        : 'Câu tiếp theo →',
+                        ? 'View results'
+                        : 'Next question →',
                   ),
                 ),
               ),
@@ -374,7 +377,7 @@ class _QuizPageState extends State<QuizPage> {
             Expanded(
               child: Text(
                 exam
-                    ? '${q.chapter} · Đã làm ${session.answered}/${session.questions.length}'
+                    ? '${q.chapter} · Answered ${session.answered}/${session.questions.length}'
                     : q.chapter,
                 style: const TextStyle(
                   color: teal,
@@ -384,8 +387,8 @@ class _QuizPageState extends State<QuizPage> {
             ),
             IconButton(
               tooltip: session.flagged.contains(session.index)
-                  ? 'Bỏ đánh dấu'
-                  : 'Đánh dấu phân vân',
+                  ? 'Remove flag'
+                  : 'Flag for review',
               icon: Icon(
                 session.flagged.contains(session.index)
                     ? Icons.flag
@@ -404,7 +407,7 @@ class _QuizPageState extends State<QuizPage> {
               },
             ),
             IconButton(
-              tooltip: 'Danh sách câu hỏi',
+              tooltip: 'Question navigator',
               onPressed: saving ? null : showGrid,
               icon: const Icon(Icons.grid_view_rounded),
             ),
@@ -423,7 +426,7 @@ class _QuizPageState extends State<QuizPage> {
         const SizedBox(height: 24),
         if (q.multiple) ...[
           const Text(
-            'Chọn tất cả đáp án đúng',
+            'Select all correct answers',
             style: TextStyle(color: teal, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 12),
@@ -441,8 +444,8 @@ class _QuizPageState extends State<QuizPage> {
               children: [
                 Text(
                   session.isCorrect
-                      ? 'Chính xác! Bạn làm tốt lắm.'
-                      : 'Chưa đúng · Đáp án ${q.answers.join(', ')}',
+                      ? 'Correct! Well done.'
+                      : 'Incorrect · ${correctAnswerLabel(q.answers)}',
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
@@ -451,12 +454,12 @@ class _QuizPageState extends State<QuizPage> {
                 if (q.multiple &&
                     q.answers.any((key) => !session.isSelected(key)))
                   Text(
-                    'Bỏ sót: ${q.answers.where((key) => !session.isSelected(key)).join(', ')}',
+                    'Missed: ${q.answers.where((key) => !session.isSelected(key)).join(', ')}',
                   ),
                 const SizedBox(height: 10),
                 Text(
                   q.explanation.isEmpty
-                      ? 'Câu này chưa có giải thích.'
+                      ? 'No explanation available.'
                       : q.explanation,
                   style: const TextStyle(fontSize: 15, height: 1.6),
                 ),
@@ -537,7 +540,7 @@ class _QuizPageState extends State<QuizPage> {
                     const Icon(
                       Icons.error_outline,
                       color: teal,
-                      semanticLabel: 'Đáp án đúng bị bỏ sót',
+                      semanticLabel: 'Missed correct answer',
                     )
                   else if (q.multiple && !session.checked)
                     Icon(
@@ -567,7 +570,7 @@ class _QuizPageState extends State<QuizPage> {
   String _responseLabel(Question q) {
     final choices = session.responseAt(session.questions.indexOf(q)).toList()
       ..sort();
-    return choices.isEmpty ? 'Bỏ trống' : choices.join(', ');
+    return choices.isEmpty ? 'Unanswered' : choices.join(', ');
   }
 
   Widget results() => ListView(
@@ -582,8 +585,8 @@ class _QuizPageState extends State<QuizPage> {
       const SizedBox(height: 24),
       Text(
         exam
-            ? (timedOut ? 'Hết giờ · Đã tự nộp bài' : 'Đã nộp bài')
-            : 'Thêm một bước tiến!',
+            ? (timedOut ? 'Time is up · Exam submitted' : 'Exam submitted')
+            : 'Practice complete!',
         textAlign: TextAlign.center,
         style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
       ),
@@ -598,13 +601,13 @@ class _QuizPageState extends State<QuizPage> {
         ),
       ),
       Text(
-        '${session.accuracy}% chính xác · ${session.missed.length} câu cần ôn lại',
+        '${session.accuracy}% correct · ${session.missed.length} to review',
         textAlign: TextAlign.center,
       ),
       const SizedBox(height: 28),
       if (exam)
         Text(
-          'Bỏ trống: ${session.questions.length - session.answered} câu',
+          'Unanswered: ${session.questions.length - session.answered}',
           textAlign: TextAlign.center,
         ),
       if (exam) ...[
@@ -617,7 +620,7 @@ class _QuizPageState extends State<QuizPage> {
             ),
           ),
           icon: const Icon(Icons.fact_check_outlined),
-          label: const Text('Xem lại toàn bộ bài thi'),
+          label: const Text('Review all questions'),
         ),
         const SizedBox(height: 12),
       ],
@@ -630,14 +633,14 @@ class _QuizPageState extends State<QuizPage> {
                   checkpoint();
                 }),
           icon: const Icon(Icons.replay),
-          label: const Text('Luyện lại câu sai'),
+          label: const Text('Retry missed questions'),
         ),
       const SizedBox(height: 12),
       OutlinedButton(
         onPressed: saving ? null : () => Navigator.pop(context),
         child: const Padding(
           padding: EdgeInsets.all(14),
-          child: Text('Về trang chủ'),
+          child: Text('Back to home'),
         ),
       ),
       const SizedBox(height: 28),
@@ -648,8 +651,8 @@ class _QuizPageState extends State<QuizPage> {
           title: Text(q.text, maxLines: 2, overflow: TextOverflow.ellipsis),
           subtitle: Text(
             [
-              if (exam) 'Bạn chọn: ${_responseLabel(q)}',
-              ...q.answers.map((key) => 'Đáp án $key · ${q.options[key]}'),
+              if (exam) 'Your answer: ${_responseLabel(q)}',
+              ...q.answers.map((key) => 'Answer $key · ${q.options[key]}'),
               if (exam && q.explanation.isNotEmpty) q.explanation,
             ].join('\n'),
           ),

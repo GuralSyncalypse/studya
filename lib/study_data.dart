@@ -31,7 +31,7 @@ class Question {
         this.answers.length != answers.length ||
         !this.answers.every(options.containsKey)) {
       throw FormatException(
-        'Câu $id: đáp án phải thuộc A–D, không rỗng và không trùng.',
+        'Question $id: Choose at least one answer from A–D without duplicates.',
       );
     }
   }
@@ -52,7 +52,7 @@ class Question {
       final mapping = labels.map(
         (key) => '$key → ${labels[order.indexOf(key)]}',
       );
-      note += '\n\nĐề gốc → lượt này: ${mapping.join(' · ')}';
+      note += '\n\nOriginal → current order: ${mapping.join(' · ')}';
     }
     return Question.withAnswers(
       id,
@@ -79,19 +79,21 @@ class QuestionBank {
         data['questions'] is! List ||
         (data['questions'] as List).isEmpty) {
       throw const FormatException(
-        'Cần version: 1, title và danh sách questions không rỗng.',
+        'Expected version 1, a title and a nonempty questions array.',
       );
     }
     final ids = <int>{};
     final questions = <Question>[];
     for (final q in data['questions']) {
       if (q is! Map || q['id'] is! int || q['id'] <= 0 || !ids.add(q['id'])) {
-        throw const FormatException('id phải là số nguyên dương, không trùng.');
+        throw const FormatException(
+          'Each question ID must be a unique positive integer.',
+        );
       }
       for (final field in ['chapter', 'text', 'explanation']) {
         if (q[field] is! String ||
             (field != 'explanation' && (q[field] as String).trim().isEmpty)) {
-          throw FormatException('Câu ${q['id']}: sai trường $field.');
+          throw FormatException('Question ${q['id']}: Invalid $field field.');
         }
       }
       final options = q['options'];
@@ -102,12 +104,14 @@ class QuestionBank {
                 options[k] is String &&
                 (options[k] as String).trim().isNotEmpty,
           )) {
-        throw FormatException('Câu ${q['id']}: cần đủ A–D và đáp án hợp lệ.');
+        throw FormatException(
+          'Question ${q['id']}: Provide four nonempty options labeled A–D.',
+        );
       }
       final raw = q['answer'];
       final answers = raw is List ? raw : [raw];
       if (answers.any((value) => value is! String)) {
-        throw FormatException('Câu ${q['id']}: sai trường answer.');
+        throw FormatException('Question ${q['id']}: Invalid answer field.');
       }
       questions.add(
         Question.withAnswers(
@@ -123,7 +127,7 @@ class QuestionBank {
     return QuestionBank._(data['title'], source, questions);
   }
   String get displayTitle =>
-      title == 'de_bai' ? 'An toàn mạng máy tính' : title;
+      title == 'de_bai' ? 'Computer Network Security' : title;
 
   late final String key = sha256
       .convert(

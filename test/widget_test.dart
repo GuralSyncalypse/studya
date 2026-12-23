@@ -14,8 +14,16 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const StudyApp());
     await tester.pumpAndSettle();
-    expect(find.text('Chưa có bộ đề'), findsOneWidget);
-    expect(find.text('Nhập bộ đề JSON'), findsOneWidget);
+    expect(find.text('No question banks yet'), findsOneWidget);
+    expect(find.text('Import JSON file'), findsOneWidget);
+  });
+
+  test('README example imports both question types in English', () {
+    final markdown = File('README.md').readAsStringSync();
+    final example = markdown.split('```json').last.split('```').first;
+    final bank = QuestionBank.parse(example);
+    expect(bank.questions.first.answers, {'B'});
+    expect(bank.questions.last.answers, {'A', 'C'});
   });
 
   test('IoT bank has 240 valid questions and rejects duplicate ids', () {
@@ -37,24 +45,24 @@ void main() {
     SharedPreferences.setMockInitialValues({'bank': source});
     await tester.pumpWidget(const StudyApp());
     await tester.pumpAndSettle();
-    final toggle = find.text('Đảo thứ tự đáp án');
+    final toggle = find.text('Shuffle answer choices');
     await tester.scrollUntilVisible(toggle, 250);
     await tester.ensureVisible(toggle);
     await tester.pumpAndSettle();
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Thi thử'));
+    await tester.ensureVisible(find.text('Mock exam'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Thi thử'));
+    await tester.tap(find.text('Mock exam'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '5');
-    await tester.tap(find.text('Bắt đầu thi'));
+    await tester.tap(find.text('Start exam'));
     await tester.pumpAndSettle();
     expect(find.text('05:00'), findsOneWidget);
     expect(find.text('1/10'), findsOneWidget);
-    await tester.tap(find.text('Nộp bài'));
+    await tester.tap(find.text('Submit exam'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Xác nhận nộp'));
+    await tester.tap(find.text('Confirm submission'));
     await tester.pumpAndSettle();
     expect(find.text('0/10'), findsOneWidget);
     final progress = await repository.loadProgress(
@@ -72,16 +80,16 @@ void main() {
     await tester.pumpWidget(const StudyApp(repository: repository));
     await tester.pumpAndSettle();
     expect(find.text('Internet of Things (IoT)'), findsOneWidget);
-    await tester.scrollUntilVisible(find.textContaining('Bắt đầu ôn'), 250);
-    await tester.ensureVisible(find.textContaining('Bắt đầu ôn'));
+    await tester.scrollUntilVisible(find.textContaining('Start practice'), 250);
+    await tester.ensureVisible(find.textContaining('Start practice'));
     await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('Bắt đầu ôn'));
+    await tester.tap(find.textContaining('Start practice'));
     await tester.pumpAndSettle();
-    expect(find.text('Đang ôn tập'), findsOneWidget);
+    expect(find.text('Practice'), findsOneWidget);
     expect(
       tester
           .widget<FilledButton>(
-            find.widgetWithText(FilledButton, 'Kiểm tra đáp án'),
+            find.widgetWithText(FilledButton, 'Check answer'),
           )
           .onPressed,
       isNull,
@@ -90,8 +98,8 @@ void main() {
 
   testWidgets('Library switches banks and confirms removal', (tester) async {
     final data = jsonDecode(File('assets/bo_de_02.json').readAsStringSync());
-    data['title'] = 'Đề thứ hai';
-    data['questions'][0]['text'] = 'Câu hỏi mới?';
+    data['title'] = 'Second bank';
+    data['questions'][0]['text'] = 'New question?';
     SharedPreferences.setMockInitialValues({});
     final other = QuestionBank.parse(jsonEncode(data));
     await repository.saveLibrary([
@@ -100,26 +108,26 @@ void main() {
     ], other);
     await tester.pumpWidget(const StudyApp(repository: repository));
     await tester.pumpAndSettle();
-    expect(find.text('Đề thứ hai'), findsOneWidget);
-    await tester.tap(find.textContaining('Đổi bộ đề'));
+    expect(find.text('Second bank'), findsOneWidget);
+    await tester.tap(find.textContaining('Switch bank'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Internet of Things (IoT)'));
     await tester.pumpAndSettle();
-    expect(find.text('Đề thứ hai'), findsNothing);
-    await tester.tap(find.textContaining('Đổi bộ đề'));
+    expect(find.text('Second bank'), findsNothing);
+    await tester.tap(find.textContaining('Switch bank'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Gỡ bộ đề').first);
+    await tester.tap(find.byTooltip('Remove question bank').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Gỡ'));
+    await tester.tap(find.text('Remove'));
     await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('Đổi bộ đề'));
+    await tester.tap(find.textContaining('Switch bank'));
     await tester.pumpAndSettle();
-    expect(find.text('Đề thứ hai'), findsNothing);
-    await tester.tap(find.byTooltip('Gỡ bộ đề'));
+    expect(find.text('Second bank'), findsNothing);
+    await tester.tap(find.byTooltip('Remove question bank'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Gỡ'));
+    await tester.tap(find.text('Remove'));
     await tester.pumpAndSettle();
-    expect(find.text('Chưa có bộ đề'), findsOneWidget);
+    expect(find.text('No question banks yet'), findsOneWidget);
   });
 
   testWidgets('Quiz locks grading, scores and retries only mistakes', (
@@ -128,19 +136,19 @@ void main() {
     final questions = [
       Question(
         1,
-        'Bài 1',
-        'Câu hỏi một?',
-        {'A': 'Một', 'B': 'Hai', 'C': 'Ba', 'D': 'Bốn'},
+        'Chapter 1',
+        'First question?',
+        {'A': 'One', 'B': 'Two', 'C': 'Three', 'D': 'Four'},
         'B',
-        'Giải thích một',
+        'First explanation',
       ),
       Question(
         2,
-        'Bài 1',
-        'Câu hỏi hai?',
-        {'A': 'Một', 'B': 'Hai', 'C': 'Ba', 'D': 'Bốn'},
+        'Chapter 1',
+        'Second question?',
+        {'A': 'One', 'B': 'Two', 'C': 'Three', 'D': 'Four'},
         'A',
-        'Giải thích hai',
+        'Second explanation',
       ),
     ];
     final answers = <bool>[];
@@ -156,25 +164,25 @@ void main() {
     );
     await tester.tap(find.text('A'));
     await tester.pump();
-    await tester.tap(find.text('Kiểm tra đáp án'));
+    await tester.tap(find.text('Check answer'));
     await tester.pumpAndSettle();
     expect(answers, [false]);
     await tester.tap(find.text('B'));
     await tester.pump();
     expect(answers.length, 1);
-    await tester.tap(find.text('Câu tiếp theo →'));
+    await tester.tap(find.text('Next question →'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('A'));
     await tester.pump();
-    await tester.tap(find.text('Kiểm tra đáp án'));
+    await tester.tap(find.text('Check answer'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Xem kết quả'));
+    await tester.tap(find.text('View results'));
     await tester.pumpAndSettle();
     expect(find.text('1/2'), findsOneWidget);
     expect(answers, [false, true]);
-    await tester.tap(find.text('Luyện lại câu sai'));
+    await tester.tap(find.text('Retry missed questions'));
     await tester.pumpAndSettle();
-    expect(find.text('Câu hỏi một?'), findsOneWidget);
+    expect(find.text('First question?'), findsOneWidget);
     expect(find.text('1/1'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

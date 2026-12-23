@@ -14,7 +14,7 @@ class StudyRepository {
     final ok = data == null
         ? await prefs.remove(name)
         : await prefs.setString(name, data);
-    if (!ok) throw StateError('Không lưu được lượt làm bài.');
+    if (!ok) throw StateError('Could not save this session.');
   }
 
   Future<({List<QuestionBank> banks, QuestionBank? active})>
@@ -46,7 +46,7 @@ class StudyRepository {
       active?.key ?? '',
       for (final bank in banks) bank.source,
     ])) {
-      throw StateError('Không lưu được thư viện.');
+      throw StateError('Could not save the library.');
     }
     if (prefs.containsKey('bank')) await prefs.remove('bank');
   }

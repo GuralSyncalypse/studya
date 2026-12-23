@@ -7,6 +7,7 @@ import '../logic/quiz_session.dart';
 import 'bank_library.dart';
 import 'colors.dart';
 import 'exam_dialog.dart';
+import 'labels.dart';
 import 'quiz_page.dart';
 
 class HomePage extends StatefulWidget {
@@ -44,7 +45,7 @@ class _HomePageState extends State<HomePage> {
       }
     } catch (_) {
       if (mounted) {
-        setState(() => error = 'Chưa tải được dữ liệu.');
+        setState(() => error = 'Could not load your data.');
       }
     }
   }
@@ -61,11 +62,11 @@ class _HomePageState extends State<HomePage> {
       final source = await pickBankSource();
       if (source == null) return;
       await study.importBank(source);
-      notify('Đã nhập ${study.bank!.questions.length} câu hỏi.');
+      notify('Imported ${questionCountLabel(study.bank!.questions.length)}.');
     } on FormatException catch (e) {
-      notify('File không hợp lệ: ${e.message}');
+      notify('Invalid file: ${e.message}');
     } catch (_) {
-      notify('Không nhập được bộ đề. Hãy thử lại.');
+      notify('Could not import the question bank. Please try again.');
     } finally {
       if (mounted) {
         setState(() => busy = false);
@@ -96,7 +97,7 @@ class _HomePageState extends State<HomePage> {
         await study.selectBank(bank);
       }
     } catch (_) {
-      notify('Không cập nhật được thư viện. Hãy thử lại.');
+      notify('Could not update the library. Please try again.');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -113,7 +114,9 @@ class _HomePageState extends State<HomePage> {
     }
     final list = study.start(onlyWrong);
     if (list.isEmpty) {
-      notify('Chưa có câu sai trong phần này. Hãy bắt đầu lượt ôn mới nhé.');
+      notify(
+        'No missed questions in this section. Start a new practice session.',
+      );
       return;
     }
     final previous = study.draft;
@@ -121,18 +124,18 @@ class _HomePageState extends State<HomePage> {
       final replace = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Bắt đầu lượt mới?'),
+          title: const Text('Start a new session?'),
           content: const Text(
-            'Lượt đang làm của bộ đề này sẽ bị thay thế. Các câu đã chấm vẫn được lưu.',
+            'This will replace your unfinished session for this bank. Your graded answers will still count toward your progress.',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Hủy'),
+              child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Thay thế'),
+              child: const Text('Replace'),
             ),
           ],
         ),
@@ -158,14 +161,14 @@ class _HomePageState extends State<HomePage> {
             try {
               await study.recordResults(results);
             } catch (_) {
-              notify('Chưa lưu được tiến độ thi thử.');
+              notify('Could not save your exam results.');
             }
           },
           onAnswer: (q, right) async {
             try {
               await study.recordAnswer(q, right);
             } catch (_) {
-              notify('Chưa lưu được tiến độ. Bạn vẫn có thể tiếp tục ôn.');
+              notify('Could not save your progress. You can keep practicing.');
             }
           },
         ),
@@ -191,7 +194,7 @@ class _HomePageState extends State<HomePage> {
                 width: 42,
                 height: 42,
                 fit: BoxFit.contain,
-                semanticLabel: 'Logo Studya',
+                semanticLabel: 'Studya logo',
               ),
             ),
             const SizedBox(width: 10),
@@ -205,7 +208,7 @@ class _HomePageState extends State<HomePage> {
           if (b != null)
             IconButton(
               onPressed: busy ? null : importBank,
-              tooltip: 'Nhập bộ đề JSON',
+              tooltip: 'Import JSON file',
               icon: const Icon(Icons.file_upload_outlined),
             ),
           const SizedBox(width: 8),
@@ -228,21 +231,21 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 const SizedBox(height: 20),
                                 Text(
-                                  'Chưa có bộ đề',
+                                  'No question banks yet',
                                   style: Theme.of(context)
                                       .textTheme
                                       .headlineSmall,
                                 ),
                                 const SizedBox(height: 8),
                                 const Text(
-                                  'Chọn một file JSON trên thiết bị để bắt đầu ôn tập.',
+                                  'Choose a JSON file on your device to start practicing.',
                                   textAlign: TextAlign.center,
                                 ),
                                 const SizedBox(height: 24),
                                 FilledButton.icon(
                                   onPressed: busy ? null : importBank,
                                   icon: const Icon(Icons.file_upload_outlined),
-                                  label: const Text('Nhập bộ đề JSON'),
+                                  label: const Text('Import JSON file'),
                                 ),
                               ],
                             ),
@@ -253,7 +256,7 @@ class _HomePageState extends State<HomePage> {
                         Text(error!),
                         TextButton(
                           onPressed: initialize,
-                          child: const Text('Thử lại'),
+                          child: const Text('Try again'),
                         ),
                       ],
                     ),
@@ -267,7 +270,7 @@ class _HomePageState extends State<HomePage> {
                     padding: const EdgeInsets.all(20),
                     children: [
                       const Text(
-                        'Mỗi ngày một chút,\nnhớ lâu hơn.',
+                        'Practice a little.\nRemember more.',
                         style: TextStyle(
                           fontSize: 32,
                           height: 1.2,
@@ -277,7 +280,7 @@ class _HomePageState extends State<HomePage> {
                       ),
                       const SizedBox(height: 8),
                       const Text(
-                        'Một khoảng tập trung nhỏ cho kiến thức của bạn.',
+                        'Pick a chapter and set your own pace.',
                         style: TextStyle(color: Colors.black54),
                       ),
                       const SizedBox(height: 24),
@@ -290,11 +293,11 @@ class _HomePageState extends State<HomePage> {
                             ),
                             title: Text(
                               draft.deadline == null
-                                  ? 'Tiếp tục ôn tập'
-                                  : 'Tiếp tục thi thử',
+                                  ? 'Resume practice'
+                                  : 'Resume exam',
                             ),
                             subtitle: Text(
-                              'Câu ${draft.index + 1}/${draft.questions.length} · Đã làm ${draft.answered} câu',
+                              'Question ${draft.index + 1}/${draft.questions.length} · ${draft.answered} answered',
                             ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: busy ? null : () => openSession(draft),
@@ -318,7 +321,7 @@ class _HomePageState extends State<HomePage> {
                                 padding: EdgeInsets.zero,
                               ),
                               icon: const Icon(Icons.library_books_outlined),
-                              label: const Text('Đổi bộ đề ▾'),
+                              label: const Text('Switch bank ▾'),
                             ),
                             const SizedBox(height: 8),
                             Text(
@@ -331,7 +334,7 @@ class _HomePageState extends State<HomePage> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              '${b.questions.length} câu hỏi  •  ${b.chapters.length} bài  •  Offline',
+                              '${questionCountLabel(b.questions.length)}  •  ${chapterCountLabel(b.chapters.length)}  •  Offline',
                               style: const TextStyle(color: Colors.white70),
                             ),
                             const SizedBox(height: 22),
@@ -346,7 +349,7 @@ class _HomePageState extends State<HomePage> {
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              'Đã luyện ${study.seen.length}/${b.questions.length} câu',
+                              'Practiced ${study.seen.length} of ${b.questions.length}',
                               style: const TextStyle(color: Colors.white70),
                             ),
                           ],
@@ -359,7 +362,7 @@ class _HomePageState extends State<HomePage> {
                             child: stat(
                               Icons.task_alt,
                               study.seen.length,
-                              'Câu đã luyện',
+                              'Practiced',
                               teal,
                             ),
                           ),
@@ -368,7 +371,7 @@ class _HomePageState extends State<HomePage> {
                             child: stat(
                               Icons.replay_rounded,
                               study.wrong.length,
-                              'Câu cần ôn',
+                              'To review',
                               const Color(0xFFC47425),
                             ),
                           ),
@@ -376,7 +379,7 @@ class _HomePageState extends State<HomePage> {
                       ),
                       const SizedBox(height: 28),
                       const Text(
-                        'Thiết kế lượt ôn',
+                        'Set up your session',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -389,7 +392,7 @@ class _HomePageState extends State<HomePage> {
                         initialValue: study.chapter ?? '',
                         isExpanded: true,
                         decoration: const InputDecoration(
-                          labelText: 'Nội dung',
+                          labelText: 'Chapter',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(Radius.circular(16)),
                           ),
@@ -397,7 +400,7 @@ class _HomePageState extends State<HomePage> {
                         items: [
                           const DropdownMenuItem(
                             value: '',
-                            child: Text('Tất cả các bài'),
+                            child: Text('All chapters'),
                           ),
                           ...b.chapters.map(
                             (c) => DropdownMenuItem(
@@ -411,7 +414,7 @@ class _HomePageState extends State<HomePage> {
                       ),
                       const SizedBox(height: 18),
                       const Text(
-                        'Số câu mỗi lượt',
+                        'Questions per session',
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 8),
@@ -420,7 +423,7 @@ class _HomePageState extends State<HomePage> {
                         children: [10, 20, 30, 0]
                             .map(
                               (n) => ChoiceChip(
-                                label: Text(n == 0 ? 'Tất cả' : '$n câu'),
+                                label: Text(n == 0 ? 'All' : '$n'),
                                 selected: study.count == n,
                                 onSelected: (_) =>
                                     setState(() => study.count = n),
@@ -430,16 +433,16 @@ class _HomePageState extends State<HomePage> {
                       ),
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('Đảo thứ tự câu hỏi'),
-                        subtitle: const Text('Mỗi lượt là một thử thách mới'),
+                        title: const Text('Shuffle questions'),
+                        subtitle: const Text('Change the order each session'),
                         value: study.shuffle,
                         onChanged: (v) => setState(() => study.shuffle = v),
                       ),
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('Đảo thứ tự đáp án'),
+                        title: const Text('Shuffle answer choices'),
                         subtitle: const Text(
-                          'Áp dụng cho cả ôn tập và thi thử',
+                          'Applies to practice and mock exams',
                         ),
                         value: study.shuffleAnswers,
                         onChanged: (v) =>
@@ -449,13 +452,15 @@ class _HomePageState extends State<HomePage> {
                       FilledButton.icon(
                         onPressed: busy ? null : () => start(false),
                         icon: const Icon(Icons.play_arrow_rounded),
-                        label: Text('Bắt đầu ôn · ${study.questionCount} câu'),
+                        label: Text(
+                          'Start practice · ${questionCountLabel(study.questionCount)}',
+                        ),
                       ),
                       const SizedBox(height: 10),
                       FilledButton.tonalIcon(
                         onPressed: busy ? null : () => start(false, exam: true),
                         icon: const Icon(Icons.timer_outlined),
-                        label: const Text('Thi thử'),
+                        label: const Text('Mock exam'),
                       ),
                       const SizedBox(height: 10),
                       OutlinedButton.icon(
@@ -465,12 +470,12 @@ class _HomePageState extends State<HomePage> {
                         onPressed: busy ? null : () => start(true),
                         icon: const Icon(Icons.refresh),
                         label: Text(
-                          'Ôn lại câu sai (${study.pool(true).length})',
+                          'Review mistakes (${study.pool(true).length})',
                         ),
                       ),
                       const SizedBox(height: 18),
                       const Text(
-                        'Tiến độ tự lưu trên thiết bị. Nhập bộ đề JSON bằng biểu tượng ở góc trên.',
+                        'Progress is saved on this device. Use the upload icon above to import another question bank.',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 12, color: Colors.black54),
                       ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../logic/quiz_session.dart';
 import 'colors.dart';
+import 'labels.dart';
 
 class ExamReview extends StatelessWidget {
   const ExamReview({super.key, required this.session});
@@ -9,7 +10,7 @@ class ExamReview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Xem lại bài thi')),
+    appBar: AppBar(title: const Text('Exam review')),
     body: SafeArea(
       child: Center(
         child: ConstrainedBox(
@@ -23,10 +24,10 @@ class ExamReview extends StatelessWidget {
               final selected = session.responseAt(i).toList()..sort();
               final correct = session.correctAt(i);
               final status = selected.isEmpty
-                  ? 'Bỏ trống'
+                  ? 'Unanswered'
                   : correct
-                  ? 'Đúng'
-                  : 'Sai';
+                  ? 'Correct'
+                  : 'Incorrect';
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -34,7 +35,7 @@ class ExamReview extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          'Câu ${i + 1} · $status',
+                          'Question ${i + 1} · $status',
                           style: TextStyle(
                             color: correct ? teal : Colors.red.shade800,
                             fontWeight: FontWeight.bold,
@@ -45,7 +46,7 @@ class ExamReview extends StatelessWidget {
                         const Icon(
                           Icons.flag,
                           color: Colors.deepOrange,
-                          semanticLabel: 'Phân vân',
+                          semanticLabel: 'Flagged',
                         ),
                     ],
                   ),
@@ -83,10 +84,10 @@ class ExamReview extends StatelessWidget {
                       ),
                     ),
                   Text(
-                    'Bạn chọn: ${selected.isEmpty ? "Bỏ trống" : selected.join(", ")}',
+                    'Your answer: ${selected.isEmpty ? "Unanswered" : selected.join(", ")}',
                   ),
                   Text(
-                    'Đáp án đúng: ${q.answers.join(", ")}',
+                    correctAnswerLabel(q.answers),
                     style: const TextStyle(
                       color: teal,
                       fontWeight: FontWeight.bold,
@@ -95,7 +96,7 @@ class ExamReview extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     q.explanation.isEmpty
-                        ? 'Câu này chưa có giải thích.'
+                        ? 'No explanation available.'
                         : q.explanation,
                   ),
                 ],

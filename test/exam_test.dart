@@ -5,13 +5,13 @@ import 'package:studya/ui/exam_dialog.dart';
 import 'package:studya/ui/quiz_page.dart';
 
 void main() {
-  const options = {'A': 'Một', 'B': 'Hai', 'C': 'Ba', 'D': 'Bốn'};
+  const options = {'A': 'One', 'B': 'Two', 'C': 'Three', 'D': 'Four'};
   final questions = [
-    Question(1, 'Số học', 'Số hai?', options, 'B', 'Hai'),
-    Question.withAnswers(2, 'Số học', 'Số lẻ?', options, [
+    Question(1, 'Arithmetic', 'Which number is two?', options, 'B', 'Two'),
+    Question.withAnswers(2, 'Arithmetic', 'Odd numbers?', options, [
       'A',
       'C',
-    ], 'Một và ba'),
+    ], 'One and three'),
   ];
   final submissions = <Map<int, bool>>[];
   Future<void> open(WidgetTester tester) async {
@@ -43,20 +43,20 @@ void main() {
                   builder: (_) => const ExamDialog(count: 2),
                 );
               },
-              child: const Text('Thi thử'),
+              child: const Text('Mock exam'),
             ),
           ),
         ),
       ),
     );
-    await tester.tap(find.text('Thi thử'));
+    await tester.tap(find.text('Mock exam'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '0');
-    await tester.tap(find.text('Bắt đầu thi'));
+    await tester.tap(find.text('Start exam'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Nhập từ'), findsOneWidget);
+    expect(find.textContaining('Enter'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '45');
-    await tester.tap(find.text('Bắt đầu thi'));
+    await tester.tap(find.text('Start exam'));
     await tester.pumpAndSettle();
     expect(duration, const Duration(minutes: 45));
   });
@@ -69,15 +69,15 @@ void main() {
     }
 
     await tap(find.text('A'));
-    await tap(find.byTooltip('Câu tiếp theo'));
+    await tap(find.byTooltip('Next question'));
     await tap(find.text('C'));
     await tap(find.text('A'));
-    await tap(find.byTooltip('Câu trước'));
-    expect(find.textContaining('Đã làm 2/2'), findsOneWidget);
+    await tap(find.byTooltip('Previous question'));
+    expect(find.textContaining('Answered 2/2'), findsOneWidget);
     await tap(find.text('B'));
     expect(submissions, isEmpty);
-    await tap(find.text('Nộp bài'));
-    await tap(find.text('Xác nhận nộp'));
+    await tap(find.text('Submit exam'));
+    await tap(find.text('Confirm submission'));
     expect(find.text('2/2'), findsOneWidget);
     await tester.pump(const Duration(minutes: 2));
     expect(submissions, [
@@ -91,18 +91,18 @@ void main() {
     await tester.tap(find.text('B'));
     await tester.pump(const Duration(seconds: 30));
     expect(find.text('00:30'), findsOneWidget);
-    await tester.tap(find.text('Nộp bài'));
+    await tester.tap(find.text('Submit exam'));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 30));
     await tester.pumpAndSettle();
-    expect(find.text('Xác nhận nộp'), findsNothing);
-    expect(find.text('Hết giờ · Đã tự nộp bài'), findsOneWidget);
+    expect(find.text('Confirm submission'), findsNothing);
+    expect(find.text('Time is up · Exam submitted'), findsOneWidget);
     expect(submissions, [
       {1: true, 2: false},
     ]);
-    await tester.tap(find.text('Luyện lại câu sai'));
+    await tester.tap(find.text('Retry missed questions'));
     await tester.pumpAndSettle();
-    expect(find.text('Số lẻ?'), findsOneWidget);
-    expect(find.text('Kiểm tra đáp án'), findsOneWidget);
+    expect(find.text('Odd numbers?'), findsOneWidget);
+    expect(find.text('Check answer'), findsOneWidget);
   });
 }

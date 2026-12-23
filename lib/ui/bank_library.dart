@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../study_data.dart';
+import 'labels.dart';
 
 typedef BankChoice = ({QuestionBank? bank, bool remove});
 
@@ -13,18 +14,18 @@ class BankLibrary extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Gỡ bộ đề?'),
+        title: const Text('Remove question bank?'),
         content: Text(
-          'Gỡ “${bank.displayTitle}” khỏi thư viện? Tiến độ vẫn được giữ nếu bạn nhập lại đề này.',
+          'Remove “${bank.displayTitle}” from your library? Your progress will be available if you import it again.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Hủy'),
+            child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Gỡ'),
+            child: const Text('Remove'),
           ),
         ],
       ),
@@ -43,7 +44,7 @@ class BankLibrary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Thư viện bộ đề',
+            'Question banks',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 12),
@@ -69,9 +70,9 @@ class BankLibrary extends StatelessWidget {
                   title: Text(bank.displayTitle),
                   subtitle: Text(
                     [
-                      if (selected) 'Đang dùng',
-                      '${bank.questions.length} câu',
-                      '${bank.chapters.length} bài',
+                      if (selected) 'Active',
+                      questionCountLabel(bank.questions.length),
+                      chapterCountLabel(bank.chapters.length),
                       if (duplicateTitle) bank.questions.first.text,
                     ].join(' • '),
                     maxLines: 3,
@@ -82,7 +83,7 @@ class BankLibrary extends StatelessWidget {
                     remove: false,
                   )),
                   trailing: IconButton(
-                    tooltip: 'Gỡ bộ đề',
+                    tooltip: 'Remove question bank',
                     icon: const Icon(Icons.delete_outline),
                     onPressed: () => confirmRemoval(context, bank),
                   ),
@@ -95,7 +96,7 @@ class BankLibrary extends StatelessWidget {
             onPressed: () =>
                 Navigator.pop<BankChoice>(context, (bank: null, remove: false)),
             icon: const Icon(Icons.add),
-            label: const Text('Nhập bộ đề JSON'),
+            label: const Text('Import JSON file'),
           ),
         ],
       ),

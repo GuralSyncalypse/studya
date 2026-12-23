@@ -1,47 +1,94 @@
-# Studya — Ôn trắc nghiệm cá nhân
+# Studya
 
-Ứng dụng Flutter tiếng Việt, giao diện Material 3, dùng offline trên Android/iOS.
+Studya is an offline quiz app for Android and iOS, built with Flutter and Material 3. Import your own question banks, practice by chapter, and take timed mock exams. No account is required.
 
-Logo tại `assets/logo_mobile.jpg` hiển thị ở trang chủ và được dùng làm icon Android và iOS. Ảnh nguồn 206 × 206 nên icon lớn có thể hơi mờ.
+The interface is in English. Questions, answer choices, and explanations appear in the language of the imported file.
 
-## Chạy app
+## Getting started
 
-Dự án đã được kiểm thử với Flutter 3.50.3 và Dart 3.14.3. Mở terminal tại thư mục chứa `pubspec.yaml` và chạy các lệnh sau.
+1. Copy a question bank in JSON format to your device. A fresh installation starts with an empty library.
+2. Tap **Import JSON file** and choose the file. Studya checks its contents before adding it to the library.
+3. Choose a chapter and select 10, 20, 30, or all questions. You can shuffle questions and answer choices independently. Answer choices stay in the same order throughout the session.
+4. Tap **Start practice** for immediate feedback or **Mock exam** for a timed test.
+
+## Practice and exams
+
+### Practice
+
+Tap an answer card to select it. For questions with multiple correct answers, tap again to deselect a choice. Select every correct answer and no incorrect ones to earn one point. Selection order does not matter.
+
+Tap **Check answer** to see the correct answer and explanation. Graded answers are locked. At the end, tap **Retry missed questions** to practice mistakes from that session. On the home screen, **Review mistakes** includes earlier mistakes in the selected chapter. Answering a question correctly removes it from that list.
+
+### Mock exams
+
+Choose a time limit of 1 to 1,440 minutes and tap **Start exam**. Use the arrows to move between questions and change your answers before submitting. The timer keeps running when you switch apps.
+
+Tap **Submit exam** to finish early. Studya grades the exam on submission or when time runs out. Unanswered questions count as incorrect. Tap **Review all questions** to compare your choices with the correct answers and read the explanations. You can also retry missed questions in practice mode.
+
+### Navigation and saved sessions
+
+- Tap the flag to mark a question for review. Tap the grid to open the **Question navigator** and jump to any question.
+- Studya saves one unfinished session per bank on your device, including question and choice order, current position, selections, graded answers, and flags. Starting a new session asks for confirmation before replacing an unfinished one.
+- Tap **Resume practice** on the home screen to continue a paused session.
+- When leaving an exam, choose **Save and exit** or **Discard exam**. Saving preserves the original deadline.
+- When you reopen Studya, an unfinished exam for the active bank opens automatically. If the deadline has passed, Studya grades your saved answers immediately. For another bank, switch to it and tap **Resume exam**.
+
+### Question banks
+
+Tap **Switch bank** to open the library, select a bank, or import another JSON file. Studya remembers the active bank and tracks progress separately for each bank using `shared_preferences`.
+
+Importing identical question content does not create a duplicate. Removing a bank requires confirmation. Importing the same content again restores your progress. Editing a question, answer, or explanation can change the bank identifier and start a separate progress record.
+
+## JSON format
+
+Save the following example as a UTF-8 JSON file to try both question types.
+
+```json
+{
+  "version": 1,
+  "title": "Basic arithmetic",
+  "questions": [
+    {
+      "id": 1,
+      "chapter": "Numbers",
+      "text": "Which number is even?",
+      "options": { "A": "1", "B": "2", "C": "3", "D": "5" },
+      "answer": "B",
+      "explanation": "Two is divisible by two."
+    },
+    {
+      "id": 2,
+      "chapter": "Numbers",
+      "text": "Which numbers are odd?",
+      "options": { "A": "1", "B": "2", "C": "3", "D": "4" },
+      "answer": ["A", "C"],
+      "explanation": "One and three leave a remainder of one when divided by two."
+    }
+  ]
+}
+```
+
+- Use version 1, a nonempty title, and at least one question.
+- Give each question a unique positive integer ID, a chapter, a prompt, and four nonempty choices labeled A–D.
+- Set `answer` to one letter or a nonempty array of distinct letters. Both formats can appear in the same bank.
+- Include `explanation` as a string. Use an empty string if no explanation is available.
+
+The sample file `assets/bo_de_02.json` contains 240 IoT questions across 18 CLO groups. Question banks are not bundled with the app.
+
+## Development
+
+The project has been tested with Flutter 3.50.3 and Dart 3.14.3. Select a connected device or emulator, then run these commands from the directory containing `pubspec.yaml`.
 
 ```powershell
 flutter pub get
 flutter run
 ```
 
-Chọn điện thoại hoặc máy ảo trong IDE trước khi chạy. Trên Windows, nếu Flutter báo thiếu symlink support, bật Developer Mode trong Settings > System > For developers.
+On Windows, enable **Developer Mode** in Settings if Flutter reports missing symlink support.
 
-## Chức năng
+The home screen and Android and iOS icons use `assets/logo_mobile.jpg`. The source is 206 × 206 pixels, so larger icons may appear slightly blurred.
 
-- Thư viện trống khi cài mới. Chép file JSON vào thiết bị và chọn **Nhập bộ đề JSON**. Các bộ đề không được đóng gói trong app.
-- Chọn bài và 10, 20, 30 hoặc tất cả câu. Có thể đảo câu hỏi và đảo đáp án độc lập. Thứ tự đáp án giữ nguyên trong một lượt.
-- Chọn **Thi thử**, nhập thời gian từ 1 đến 1440 phút rồi bắt đầu. Dùng hai nút mũi tên để bỏ qua hoặc sửa câu. Đồng hồ vẫn tính khi chuyển ứng dụng.
-- Thi thử chỉ chấm và lưu tiến độ khi nộp bài hoặc hết giờ. Câu bỏ trống được tính là sai. Bạn có thể luyện lại các câu sai ở chế độ ôn tập. Chọn **Xem lại toàn bộ bài thi** để đối chiếu từng câu, lựa chọn của bạn, đáp án và lời giải.
-- Chạm toàn bộ thẻ đáp án để chọn, kiểm tra rồi xem giải thích. Đáp án bị khóa sau khi chấm.
-- Tổng kết điểm và làm lại các câu sai của lượt vừa hoàn thành.
-- Lưu câu đã luyện và câu sai trên thiết bị bằng shared_preferences, riêng theo nội dung bộ đề. Trả lời đúng sẽ bỏ câu khỏi danh sách cần ôn.
-- Chạm **Đổi bộ đề** trên trang chủ để mở thư viện, chọn đề hoặc nhập thêm file JSON. App ghi nhớ đề đang dùng, giữ tiến độ riêng và không tạo bản sao khi nhập lại cùng nội dung câu hỏi.
-- Bạn có thể gỡ mọi bộ đề sau khi xác nhận. Tiến độ được giữ nếu nhập lại cùng nội dung.
-- App tự lưu một lượt đang làm cho mỗi bộ đề, gồm thứ tự câu và đáp án, vị trí, lựa chọn, câu đã chấm và cờ phân vân. Bắt đầu lượt mới cần xác nhận nếu có lượt dở.
-- Chạm biểu tượng lá cờ để đánh dấu câu phân vân. Biểu tượng lưới mở danh sách câu hỏi để chuyển nhanh giữa các câu. Khi ôn tập, câu đã chấm vẫn bị khóa.
-- Chọn **Tiếp tục ôn tập** trên trang chủ để trở lại lượt ôn. Khi rời bài thi, chọn **Lưu và thoát** để làm tiếp hoặc **Hủy bài thi** để bỏ lượt. Thời hạn thi không thay đổi.
-- Khi mở lại app, bài thi dở của bộ đề đang dùng tự mở. Nếu đã hết giờ, app chấm ngay các lựa chọn đã lưu. Với bộ đề khác, chọn lại đề và nhấn **Tiếp tục thi thử**.
-
-Cấu trúc bộ đề JSON gồm version: 1, title, questions; mỗi câu có id, chapter, text, options (A–D), answer, explanation. Xem ví dụ trong `assets/bo_de_02.json` (IoT, 240 câu, 18 nhóm CLO).
-
-Trường `answer` nhận một chữ cái như `"B"` hoặc một danh sách như `["A", "C"]`. Chỉ dùng A–D, không để trống hoặc lặp đáp án. Một bộ đề có thể kết hợp cả hai kiểu câu hỏi.
-
-Với câu có nhiều đáp án đúng, chạm lại một lựa chọn để bỏ chọn. Mỗi câu được tính một điểm khi chọn đủ và không chọn thừa, bất kể thứ tự.
-
-## Hướng phát triển
-
-Xem [lộ trình Studya](docs/roadmap.md) để theo dõi các tính năng đã hoàn thành, đề xuất P1 và P2 cùng danh sách kiểm tra trước khi phát hành.
-
-## Kiểm tra và build
+### Checks and builds
 
 ```powershell
 flutter analyze
@@ -49,4 +96,8 @@ flutter test
 flutter build apk --debug
 ```
 
-APK: build/app/outputs/flutter-apk/app-debug.apk. Build iOS cần macOS và Xcode.
+The debug APK is written to `build/app/outputs/flutter-apk/app-debug.apk`. Building for iOS requires macOS and Xcode.
+
+## Roadmap
+
+See the [Studya roadmap](docs/roadmap.md) for completed features, proposed improvements, and the release checklist.
