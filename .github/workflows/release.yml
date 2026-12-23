@@ -31,12 +31,18 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/studya-personal.p12
+          umask 077
+          store_file=app/studya-release.p12
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "android/$store_file"
+          if [ ! -s "android/$store_file" ]; then
+            echo "::error::Missing or empty keystore. Check KEYSTORE_BASE64."
+            exit 1
+          fi
           cat <<EOF > android/key.properties
           storePassword=$KEYSTORE_PASSWORD
           keyPassword=$KEY_PASSWORD
           keyAlias=$KEY_ALIAS
-          storeFile=studya-personal.p12
+          storeFile=$store_file
           EOF
 
       - name: Install dependencies
