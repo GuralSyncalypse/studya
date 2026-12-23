@@ -47,8 +47,8 @@ Start with **exam history**. Saved attempts will provide the data needed to trac
 
 ## Public release checklist
 
-- [x] Set the Android release application ID to `com.guralsyncalypse.studya`.
-- [ ] Finalize the iOS bundle identifier before distribution.
+- [x] Set the Android release application ID to `com.eliasliang.studya`.
+- [x] Set the iOS bundle identifier to `com.eliasliang.studya`.
 - [x] Configure Android release signing with a private key and verify the signed package.
 - [ ] Check compatibility when upgrading the Android Gradle Plugin and Kotlin Gradle Plugin.
 - [ ] Run `flutter analyze`, `flutter test`, and a release build for each platform. iOS requires macOS and Xcode.

@@ -101,7 +101,7 @@ On Windows, enable **Developer Mode** in Settings if Flutter reports missing sym
 | Debug | `flutter build apk --debug` | `build/app/outputs/flutter-apk/app-debug.apk` |
 | Release | `flutter build apk --release` | `build/app/outputs/flutter-apk/app-release.apk` |
 
-The release package (`com.guralsyncalypse.studya`) and debug package (`com.guralsyncalypse.studya.debug`) install separately. Keep the old `com.example.studya` app installed if you need its question banks or progress. The new app has separate storage and does not migrate this data automatically.
+The release package (`com.eliasliang.studya`) and debug package (`com.eliasliang.studya.debug`) install separately. Keep any earlier app with a different package ID installed if you need its question banks or progress. The new app has separate storage and does not migrate this data automatically.
 
 Release builds require a private PKCS12 keystore. Copy [key.properties.example](android/key.properties.example) to `android/key.properties` and fill in the keystore path and alias. Set both password fields to the keystore password. Use forward slashes on Windows. Relative paths start in `android/`. Debug builds work without this file.
 
