@@ -8,8 +8,11 @@ import 'package:studya/data/study_repository.dart';
 import 'package:studya/main.dart';
 import 'package:studya/study_data.dart';
 
+import 'fixtures/sample_bank.dart';
+
 void main() {
   const repository = StudyRepository();
+  final source = sampleBankJson();
   testWidgets('Fresh install invites the first import', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const StudyApp());
@@ -26,12 +29,12 @@ void main() {
     expect(bank.questions.last.answers, {'A', 'C'});
   });
 
-  test('IoT bank has 240 valid questions and rejects duplicate ids', () {
-    final source = File('assets/bo_de_02.json').readAsStringSync();
-    final bank = QuestionBank.parse(source);
+  test('Large bank imports 240 questions and rejects duplicate IDs', () {
+    final largeBank = sampleBankJson(count: 240, chapters: 18);
+    final bank = QuestionBank.parse(largeBank);
     expect(bank.questions.length, 240);
     expect(bank.chapters.length, 18);
-    final data = jsonDecode(source);
+    final data = jsonDecode(largeBank);
     data['questions'].add(data['questions'][0]);
     expect(() => QuestionBank.parse(jsonEncode(data)), throwsFormatException);
   });
@@ -41,7 +44,6 @@ void main() {
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    final source = File('assets/bo_de_02.json').readAsStringSync();
     SharedPreferences.setMockInitialValues({'bank': source});
     await tester.pumpWidget(const StudyApp());
     await tester.pumpAndSettle();
@@ -74,12 +76,10 @@ void main() {
   testWidgets('Home loads saved bank and starts a quiz', (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    SharedPreferences.setMockInitialValues({
-      'bank': File('assets/bo_de_02.json').readAsStringSync(),
-    });
+    SharedPreferences.setMockInitialValues({'bank': source});
     await tester.pumpWidget(const StudyApp(repository: repository));
     await tester.pumpAndSettle();
-    expect(find.text('Internet of Things (IoT)'), findsOneWidget);
+    expect(find.text(sampleBankTitle), findsOneWidget);
     await tester.scrollUntilVisible(find.textContaining('Start practice'), 250);
     await tester.ensureVisible(find.textContaining('Start practice'));
     await tester.pumpAndSettle();
@@ -97,21 +97,18 @@ void main() {
   });
 
   testWidgets('Library switches banks and confirms removal', (tester) async {
-    final data = jsonDecode(File('assets/bo_de_02.json').readAsStringSync());
+    final data = jsonDecode(source);
     data['title'] = 'Second bank';
     data['questions'][0]['text'] = 'New question?';
     SharedPreferences.setMockInitialValues({});
     final other = QuestionBank.parse(jsonEncode(data));
-    await repository.saveLibrary([
-      other,
-      QuestionBank.parse(File('assets/bo_de_02.json').readAsStringSync()),
-    ], other);
+    await repository.saveLibrary([other, QuestionBank.parse(source)], other);
     await tester.pumpWidget(const StudyApp(repository: repository));
     await tester.pumpAndSettle();
     expect(find.text('Second bank'), findsOneWidget);
     await tester.tap(find.textContaining('Switch bank'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Internet of Things (IoT)'));
+    await tester.tap(find.text(sampleBankTitle));
     await tester.pumpAndSettle();
     expect(find.text('Second bank'), findsNothing);
     await tester.tap(find.textContaining('Switch bank'));

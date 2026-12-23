@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,9 +6,11 @@ import 'package:studya/data/study_repository.dart';
 import 'package:studya/logic/study_controller.dart';
 import 'package:studya/study_data.dart';
 
+import 'fixtures/sample_bank.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final source = File('assets/bo_de_02.json').readAsStringSync();
+  final source = sampleBankJson();
   final bank = QuestionBank.parse(source);
   final first = bank.questions.first;
   late StudyController study;
@@ -41,7 +42,7 @@ void main() {
           unorderedEquals(original.answers.map((k) => original.options[k])),
         );
       }
-      final multi = mixed.firstWhere((q) => q.id == 67);
+      final multi = mixed.firstWhere((q) => q.multiple);
       expect(multi.explanation, contains('Original → current order'));
       expect(mixed.first.options, isNot(first.options));
       expect(study.bank!.questions.first.options, first.options);

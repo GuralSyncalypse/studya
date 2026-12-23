@@ -114,7 +114,7 @@ flutter analyze
 flutter test
 ```
 
-Some tests currently require a local question bank that is missing from a fresh clone. To check the question bank example independently, run `flutter test test/widget_test.dart --plain-name "README example"`.
+The test suite uses generated question banks from `test/fixtures/sample_bank.dart` and validates the JSON example above. No personal question banks or manual imports are required.
 
 ## License
 
