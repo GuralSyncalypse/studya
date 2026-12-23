@@ -1,41 +1,49 @@
 # Studya
 
-Studya is an offline quiz app for Android and iOS, built with Flutter and Material 3. Import your own question banks, practice by chapter, and take timed mock exams. No account is required.
+**Practice with your own questions, offline.** Studya turns a JSON question bank into chapter quizzes and timed mock exams. It saves progress on your device, so you can pick up where you left off without an account.
 
-The interface is in English. Questions, answer choices, and explanations appear in the language of the imported file.
+[Releases](https://github.com/GuralSyncalypse/studya/releases) · [Quick start](#quick-start) · [JSON example](#json-format) · [Build from source](#build-from-source) · [Roadmap](docs/roadmap.md)
 
-## Getting started
+## Get Studya
 
-1. Copy a question bank in JSON format to your device. A fresh installation starts with an empty library.
-2. Tap **Import JSON file** and choose the file. Studya checks its contents before adding it to the library.
-3. Choose a chapter and select 10, 20, 30, or all questions. You can shuffle questions and answer choices independently. Answer choices stay in the same order throughout the session.
-4. Tap **Start practice** for immediate feedback or **Mock exam** for a timed test.
+| Platform | How to install |
+| --- | --- |
+| Android | Open [GitHub Releases](https://github.com/GuralSyncalypse/studya/releases) and look for an `.apk` under **Assets**. If available, download it to your device and open it to install. Otherwise, [build from source](#build-from-source). |
+| iOS | [Build from source](#build-from-source) on a Mac with Flutter and Xcode. |
+
+## Quick start
+
+**The library starts empty.** Studya has an English interface and displays imported questions, choices, and explanations in their original language.
+
+1. Save the [two-question example](#json-format) as `practice.json` on your device, or use your own question bank.
+2. Open Studya, tap **Import JSON file**, and select the file. Studya checks the format before adding it to your library.
+3. Choose a chapter and a session length of 10, 20, 30, or all questions. You can shuffle questions and answer choices independently.
+4. Tap **Start practice** for feedback after each question or **Mock exam** for a timed test.
 
 ## Practice and exams
 
-### Practice
+| | Practice | Mock exam |
+| --- | --- | --- |
+| Feedback | After you tap **Check answer** | After submission or timeout |
+| Change an answer | Until you check it | Until you submit or time runs out |
+| Time limit | None | 1 to 1,440 minutes |
+| Review | Retry missed questions | Review the entire exam or retry mistakes |
 
-Tap an answer card to select it. For questions with multiple correct answers, tap again to deselect a choice. Select every correct answer and no incorrect ones to earn one point. Selection order does not matter.
+**Scoring.** Each question is worth one point. For multiple answers, select all correct choices and no others, in any order. Tap a selected choice again to deselect it. Unanswered exam questions count as incorrect.
 
-Tap **Check answer** to see the correct answer and explanation. Graded answers are locked. At the end, tap **Retry missed questions** to practice mistakes from that session. On the home screen, **Review mistakes** includes earlier mistakes in the selected chapter. Answering a question correctly removes it from that list.
-
-### Mock exams
-
-Choose a time limit of 1 to 1,440 minutes and tap **Start exam**. Use the arrows to move between questions and change your answers before submitting. The timer keeps running when you switch apps.
-
-Tap **Submit exam** to finish early. Studya grades the exam on submission or when time runs out. Unanswered questions count as incorrect. Tap **Review all questions** to compare your choices with the correct answers and read the explanations. You can also retry missed questions in practice mode.
+**Review.** Tap **Review all questions** after an exam to compare your choices with the correct answers and explanations. **Retry missed questions** repeats mistakes from the session you just finished. **Review mistakes** on the home screen includes earlier mistakes in the selected chapter. Answering correctly removes a question from that list.
 
 ### Navigation and saved sessions
 
 - Tap the flag to mark a question for review. Tap the grid to open the **Question navigator** and jump to any question.
 - Studya saves one unfinished session per bank on your device, including question and choice order, current position, selections, graded answers, and flags. Starting a new session asks for confirmation before replacing an unfinished one.
 - Tap **Resume practice** on the home screen to continue a paused session.
-- When leaving an exam, choose **Save and exit** or **Discard exam**. Saving preserves the original deadline.
+- Tap **Submit exam** to finish early. When leaving without submitting, choose **Save and exit** or **Discard exam**. **The timer keeps running while you are away.**
 - When you reopen Studya, an unfinished exam for the active bank opens automatically. If the deadline has passed, Studya grades your saved answers immediately. For another bank, switch to it and tap **Resume exam**.
 
-### Question banks
+### Question banks and local data
 
-Tap **Switch bank** to open the library, select a bank, or import another JSON file. Studya remembers the active bank and tracks progress separately for each bank using `shared_preferences`.
+Tap **Switch bank** to select a bank or import another file. Studya remembers the active bank and stores each bank’s progress separately on your device. Keep a copy of your original JSON files.
 
 Importing identical question content does not create a duplicate. Removing a bank requires confirmation. Importing the same content again restores your progress. Editing a question, answer, or explanation can change the bank identifier and start a separate progress record.
 
@@ -73,31 +81,44 @@ Save the following example as a UTF-8 JSON file to try both question types.
 - Set `answer` to one letter or a nonempty array of distinct letters. Both formats can appear in the same bank.
 - Include `explanation` as a string. Use an empty string if no explanation is available.
 
-The sample file `assets/bo_de_02.json` contains 240 IoT questions across 18 CLO groups. Question banks are not bundled with the app.
+## Build from source
 
-## Development
+Studya uses Flutter and Material 3. The project has been tested with Flutter 3.50.3 and Dart 3.14.3. Connect a device or start an emulator, then run the following commands.
 
-The project has been tested with Flutter 3.50.3 and Dart 3.14.3. Select a connected device or emulator, then run these commands from the directory containing `pubspec.yaml`.
-
-```powershell
+```sh
+git clone https://github.com/GuralSyncalypse/studya.git
+cd studya
 flutter pub get
 flutter run
 ```
 
 On Windows, enable **Developer Mode** in Settings if Flutter reports missing symlink support.
 
-The home screen and Android and iOS icons use `assets/logo_mobile.jpg`. The source is 206 × 206 pixels, so larger icons may appear slightly blurred.
+### Android builds
 
-### Checks and builds
+| Build | Command | Output |
+| --- | --- | --- |
+| Debug | `flutter build apk --debug` | `build/app/outputs/flutter-apk/app-debug.apk` |
+| Release | `flutter build apk --release` | `build/app/outputs/flutter-apk/app-release.apk` |
 
-```powershell
+> [!IMPORTANT]
+> The current Android release configuration uses the debug signing key. Configure a dedicated release key before distributing an APK publicly. See the [release checklist](docs/roadmap.md#public-release-checklist).
+
+### Verification
+
+```sh
 flutter analyze
 flutter test
-flutter build apk --debug
 ```
 
-The debug APK is written to `build/app/outputs/flutter-apk/app-debug.apk`. Building for iOS requires macOS and Xcode.
+Some tests currently require a local question bank that is missing from a fresh clone. To check the question bank example independently, run `flutter test test/widget_test.dart --plain-name "README example"`.
 
-## Roadmap
+## License
 
-See the [Studya roadmap](docs/roadmap.md) for completed features, proposed improvements, and the release checklist.
+Copyright (c) 2026 GuralSyncalypse
+
+Studya is licensed under the [GNU General Public License, version 3](LICENSE) (`GPL-3.0-only`).
+
+## Feedback
+
+[Report a bug or suggest a feature](https://github.com/GuralSyncalypse/studya/issues). For bugs, include the app version, device model, OS version, and steps to reproduce the problem. For import errors, share a small JSON example with any private content removed.
