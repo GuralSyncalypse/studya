@@ -1,0 +1,4 @@
+storeFile=/absolute/path/to/studya-release.p12
+keyAlias=studya
+storePassword=REPLACE_ME
+keyPassword=REPLACE_ME
